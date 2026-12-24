@@ -1,0 +1,2721 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phonics Adventure EP 1 — Cambridge Power Up Level 1</title>
+  <style>
+    :root {
+      --bg: #f3f6fc;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --brand: #2563eb;
+      --brand-dark: #1d4ed8;
+      --brand-soft: #eff6ff;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --accent-soft: #fffbeb;
+      --green: #10b981;
+      --green-dark: #059669;
+      --green-soft: #ecfdf5;
+      --purple: #8b5cf6;
+      --purple-dark: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --rose: #f43f5e;
+      --rose-soft: #fff1f2;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --font: "Noto Sans Thai", "Sarabun", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Header & Shell */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      box-shadow: 0 3px 8px rgba(59, 130, 246, 0.25);
+    }
+    .profile-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .profile-pill:hover { border-color: var(--brand); background: var(--brand-soft); }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: var(--accent-soft);
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+    .stat-chip.streak {
+      background: #fff7ed;
+      color: #c2410c;
+      border-color: #fed7aa;
+    }
+
+    /* Navigation Tabs */
+    .nav-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-tabs {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .nav-btn {
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 9px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: var(--surface-soft); color: var(--ink); }
+    .nav-btn.active {
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      border-color: #bfdbfe;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    /* Cards & Buttons */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    .btn {
+      font: inherit;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, filter 0.15s ease, background 0.15s ease;
+    }
+    .btn:active { transform: translateY(2px); }
+    .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+      border-bottom: 4px solid var(--brand-dark);
+    }
+    .btn-primary:hover { filter: brightness(1.05); }
+    .btn-amber {
+      background: var(--accent);
+      color: #fff;
+      border-bottom: 4px solid var(--accent-dark);
+    }
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+      border-bottom: 4px solid var(--green-dark);
+    }
+    .btn-purple {
+      background: var(--purple);
+      color: #fff;
+      border-bottom: 4px solid var(--purple-dark);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-bottom: 3px solid #cbd5e1;
+    }
+    .btn-secondary:hover { background: var(--surface-soft); }
+    .btn-sm { padding: 7px 12px; font-size: 0.85rem; border-radius: 10px; }
+
+    /* Hero Quest Banner */
+    .hero-quest {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 55%, #6366f1 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.22);
+      margin-bottom: 24px;
+    }
+    .hero-quest h1 { margin: 0 0 6px; font-size: 1.55rem; line-height: 1.25; }
+    .hero-quest p { margin: 0; color: #dbeafe; font-size: 0.96rem; max-width: 600px; }
+
+    /* Legend for 4-Color Sound Blocks */
+    .legend-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1px solid;
+    }
+    .role-o { background: var(--brand-soft); color: var(--brand-dark); border-color: #93c5fd; }
+    .role-v { background: var(--accent-soft); color: #b45309; border-color: #fcd34d; }
+    .role-c { background: var(--green-soft); color: var(--green-dark); border-color: #6ee7b7; }
+    .role-w { background: var(--purple-soft); color: var(--purple-dark); border-color: #c4b5fd; }
+
+    /* World Map Grid */
+    .world-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .unit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .unit-card:hover { transform: translateY(-2px); border-color: #93c5fd; }
+    .unit-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .unit-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+    .unit-title { font-weight: 800; font-size: 1.02rem; margin: 0; }
+    .unit-sub { color: var(--muted); font-size: 0.85rem; margin: 2px 0 0; }
+    .progress-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #10b981);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .unit-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Game Arena */
+    .arena-shell {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .arena-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .step-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .step-pill {
+      font: inherit;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: var(--muted);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .step-pill:hover { filter: brightness(0.96); transform: translateY(-1px); }
+    .step-pill.active { background: var(--brand); color: #fff; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25); }
+    .step-pill.done { background: var(--green-soft); color: var(--green-dark); border: 1px solid #6ee7b7; }
+
+    .popit-btn.speaking {
+      outline: 3px solid var(--accent);
+      transform: scale(1.06);
+    }
+    .ph-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin: 2px;
+      border: 1px solid;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .ph-chip:hover { transform: scale(1.05); }
+    .teacher-coach-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin: 10px auto 14px;
+      max-width: 600px;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    .word-stage {
+      text-align: center;
+      padding: 24px 20px;
+    }
+    .word-emoji-big {
+      font-size: 4.2rem;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      user-select: none;
+    }
+    .word-main-text {
+      font-size: 2.3rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      margin: 0;
+    }
+    .word-ipa-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 8px 0 14px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+    .audio-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    /* Pop-It Elkonin Bubbles */
+    .popit-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 18px 0;
+    }
+    .popit-btn {
+      min-width: 86px;
+      padding: 14px 12px;
+      border-radius: 20px;
+      border: 2px solid;
+      border-bottom-width: 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
+      font-family: inherit;
+    }
+    .popit-btn.popped {
+      transform: translateY(4px);
+      border-bottom-width: 2px;
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+    .popit-g { font-size: 1.45rem; font-weight: 900; line-height: 1.1; }
+    .popit-t { font-size: 0.95rem; font-weight: 700; }
+    .popit-tag { font-size: 0.7rem; opacity: 0.85; font-weight: 700; }
+
+    /* Mouth & Tongue Tip */
+    .mouth-tip {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 12px auto;
+      max-width: 560px;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* Step 2: Phonics Train */
+    .train-track {
+      background: var(--surface-soft);
+      border: 2px dashed #cbd5e1;
+      border-radius: 18px;
+      padding: 16px;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .train-slot {
+      min-width: 78px;
+      min-height: 70px;
+      border-radius: 14px;
+      border: 2px dashed #94a3b8;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .train-slot.filled { border-style: solid; }
+    .tile-pool {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tile-btn {
+      min-width: 82px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 2px solid;
+      border-bottom-width: 5px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .tile-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .feedback-banner {
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-top: 12px;
+      display: none;
+    }
+    .feedback-banner.show { display: block; }
+    .feedback-banner.ok { background: var(--green-soft); color: var(--green-dark); border: 1px solid #6ee7b7; }
+    .feedback-banner.err { background: var(--rose-soft); color: #be123c; border: 1px solid #fecdd3; }
+
+    /* Step 3: Monster Pet */
+    .monster-box {
+      background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100%);
+      border: 2px solid #c7d2fe;
+      border-radius: 20px;
+      padding: 20px;
+      max-width: 460px;
+      margin: 0 auto 16px;
+    }
+    .monster-avatar {
+      font-size: 4.5rem;
+      display: inline-block;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .monster-avatar.happy { transform: scale(1.25) rotate(-6deg); }
+    .energy-bar {
+      height: 16px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    .energy-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, #f59e0b, #10b981);
+      transition: width 0.4s ease;
+    }
+
+    /* Step 4: Meaning Match */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .choice-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-bottom-width: 5px;
+      border-radius: 18px;
+      padding: 18px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 800;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .choice-card:hover { border-color: var(--brand); transform: translateY(-2px); }
+    .choice-emoji { font-size: 3rem; line-height: 1; }
+
+    /* Dictionary Table & Filters */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .input, .select {
+      font: inherit;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .input:focus, .select:focus { outline: 2px solid var(--brand); border-color: transparent; }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 800;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .badge-new { background: #f1f5f9; color: #475569; }
+    .badge-learning { background: #eff6ff; color: #1d4ed8; }
+    .badge-review { background: #fff1f2; color: #be123c; }
+    .badge-mastered { background: #ecfdf5; color: #047857; }
+
+    /* Stickers Grid */
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+    .sticker-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
+    }
+    .sticker-card.locked { opacity: 0.55; filter: grayscale(0.8); }
+    .sticker-big { font-size: 3.2rem; margin-bottom: 8px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border-radius: 22px;
+      max-width: 480px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .avatar-picker {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 16px;
+    }
+    .avatar-opt {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .avatar-opt.selected { border-color: var(--brand); background: var(--brand-soft); }
+
+    .hidden { display: none !important; }
+    body.hide-thai-hint .thai-hint { display: none !important; }
+    .popit-ipa { font-size: 1.05rem; font-weight: 800; opacity: 0.95; }
+    .popit-t.thai-hint { font-size: 0.78rem; opacity: 0.8; font-weight: 600; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-4 { margin-bottom: 16px; }
+    .text-muted { color: var(--muted); }
+  </style>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">🚂</div>
+        <div>
+          <div>Phonics Adventure EP 1</div>
+          <div style="font-size:0.75rem;color:var(--muted);font-weight:600;">Cambridge Power Up Level 1 • 44-Phoneme Guide</div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <button class="profile-pill" id="btn-thai-hint-toggle" type="button" title="เปิด/ปิดโพยเสียงไทย">👁️ โพยไทย: เปิด</button>
+        <button class="profile-pill" id="btn-lang-toggle" type="button" title="สลับภาษา / Switch Language">🇹🇭 TH</button>
+        <div class="stat-chip" title="ดาวสะสมทั้งหมด">⭐ <span id="stat-stars">0</span></div>
+        <div class="stat-chip streak" title="เล่นต่อเนื่อง">🔥 <span id="stat-streak">0</span> <span data-i18n="days">วัน</span></div>
+        <button class="profile-pill" id="btn-open-profile" type="button">
+          <span id="header-avatar">🦁</span>
+          <span id="header-name">ผู้เล่นใหม่</span>
+          <span style="font-size:0.75rem;color:var(--muted);">▾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav-wrap">
+    <div class="nav-tabs" role="tablist">
+      <button class="nav-btn active" data-view="map" data-i18n="nav_map" type="button">🗺️ แผนที่ 10 ด่าน</button>
+      <button class="nav-btn" data-view="play" data-i18n="nav_play" type="button">🎮 ห้องฝึกสะกดคำ</button>
+      <button class="nav-btn" data-view="dict" id="nav-dict-btn" type="button">📚 คลังคำศัพท์ (252 คำ)</button>
+      <button class="nav-btn" data-view="parent" data-i18n="nav_parent" type="button">📋 สมุดพก &amp; คู่มือ 44 เสียง</button>
+      <button class="nav-btn" data-view="stickers" data-i18n="nav_stickers" type="button">🏆 สมุดสติกเกอร์</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- VIEW: WORLD MAP -->
+    <section id="view-map">
+      <div class="hero-quest">
+        <div>
+          <h1>🌙 ภารกิจรถไฟด่วน 5 คำก่อนนอน (Nightly Quest)</h1>
+          <p>เล่นวันละ 5 คำ ใช้เวลา 5–8 นาที! ระบบจะเลือกคำใหม่และคำที่ยังสะกดผิดบ่อยมาให้ฝึกอัตโนมัติ (ข้ามคำที่จำแม่นแล้ว)</p>
+        </div>
+        <button class="btn btn-amber" id="btn-start-nightly" type="button" style="font-size:1.05rem;padding:14px 22px;">
+          🚀 เริ่มภารกิจ 5 คำคืนนี้
+        </button>
+      </div>
+
+      <div class="legend-bar">
+        <span class="legend-item role-o">🔵 เสียงต้นคำ (Onset)</span>
+        <span class="legend-item role-v">🟡 เสียงสระ (Vowel)</span>
+        <span class="legend-item role-c">🟢 เสียงตัวสะกด (Coda)</span>
+        <span class="legend-item role-w">🟣 เสียงลมท้ายเบาๆ (Ending Air)</span>
+      </div>
+
+      <div class="world-grid" id="world-grid"></div>
+    </section>
+
+    <!-- VIEW: PLAY ARENA -->
+    <section id="view-play" class="hidden">
+      <div class="arena-shell">
+        <div class="arena-top">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-sm" id="btn-back-map" type="button">← กลับแผนที่</button>
+            <strong id="arena-queue-label">คำที่ 1 / 5</strong>
+          </div>
+          <div class="step-pills" id="step-pills">
+            <button class="step-pill active" data-step="1" type="button">1. Pop-It</button>
+            <button class="step-pill" data-step="2" type="button">2. รถไฟเสียง</button>
+            <button class="step-pill" data-step="3" type="button">3. พูดปล่อยพลัง</button>
+            <button class="step-pill" data-step="4" type="button">4. จับคู่ภาพ</button>
+          </div>
+        </div>
+
+        <div class="card word-stage" id="arena-card">
+          <div class="word-emoji-big" id="game-emoji">🚰</div>
+          <h2 class="word-main-text" id="game-word">sink</h2>
+          <div class="word-ipa-row">
+            <span id="game-ipa">/sɪŋk/</span>
+            <span>•</span>
+            <span id="game-reading">อ่านว่า: ซิงค์</span>
+            <span>•</span>
+            <span id="game-meaning" style="color:var(--brand-dark);font-weight:800;">อ่างล้างหน้า</span>
+          </div>
+
+          <div class="audio-controls">
+            <button class="btn btn-secondary btn-sm" id="btn-speak-slow" data-i18n="btn_slow" type="button">🐢 ฟังช้าๆ ชัดๆ</button>
+            <button class="btn btn-primary btn-sm" id="btn-speak-fast" data-i18n="btn_fast" type="button">🐇 ฟังเสียงปกติ (en-GB)</button>
+            <button class="btn btn-secondary btn-sm hidden" id="btn-toggle-chunk" type="button">🧩 โหมดแยกพยางค์</button>
+          </div>
+          <div id="audio-status-pill" style="font-size:0.8rem;font-weight:700;color:var(--muted);min-height:20px;margin-bottom:8px;"></div>
+
+          <!-- Step 1: Pop-It -->
+          <div id="step-1-box">
+            <p class="text-muted" style="margin:0 0 6px;font-weight:600;">จิ้มปุ่ม Pop-It ทีละเสียงเพื่อฟังเสียงโฟนีม จากนั้นกดปุ่มรวมร่างเสียง!</p>
+            <div class="popit-row" id="popit-row"></div>
+            <div id="teacher-coach-box" class="teacher-coach-box"></div>
+            <div id="mouth-tip-box" class="mouth-tip hidden"></div>
+            <div class="mt-4" style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-secondary btn-sm" id="btn-reset-popit" type="button">🔄 เด้งปุ่มใหม่</button>
+              <button class="btn btn-amber" id="btn-blend-all" type="button">🚂 Blend! รวมร่างเสียง</button>
+              <button class="btn btn-green" id="btn-step1-next" type="button">ไปต่อ: ต่อขบวนรถไฟ →</button>
+            </div>
+          </div>
+
+          <!-- Step 2: Build the Train -->
+          <div id="step-2-box" class="hidden">
+            <p class="text-muted" style="margin:0 0 10px;font-weight:600;">เลือกบล็อกเสียงเรียงลงในรางรถไฟให้ถูกต้อง (ระวังตัวหลอกต้นคำ vs ท้ายคำ!)</p>
+            <div class="train-track" id="train-track"></div>
+            <div class="tile-pool" id="tile-pool"></div>
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-secondary btn-sm btn-back-step1" type="button">← กลับไป 1. Pop-It</button>
+              <button class="btn btn-secondary btn-sm" id="btn-reset-train" type="button">🔄 ล้างราง</button>
+              <button class="btn btn-primary" id="btn-check-train" type="button">✅ ตรวจขบวนรถไฟ</button>
+            </div>
+            <div id="train-feedback" class="feedback-banner"></div>
+          </div>
+
+          <!-- Step 3: Speak & Charge Monster -->
+          <div id="step-3-box" class="hidden">
+            <div class="monster-box">
+              <div class="monster-avatar" id="monster-avatar">👾</div>
+              <h3 style="margin:6px 0 4px;">ปลุกพลังมอนสเตอร์!</h3>
+              <p class="text-muted" style="margin:0;font-size:0.9rem;">ฟังเสียงแล้วพูดคำว่า <strong id="speak-target-word">sink</strong> ดังๆ ให้ชัด โดยเฉพาะเสียงท้ายคำ!</p>
+              <div class="energy-bar"><div class="energy-fill" id="energy-fill"></div></div>
+              <div id="mic-status" style="font-size:0.88rem;font-weight:700;color:var(--brand-dark);min-height:22px;"></div>
+              <div id="speak-rating-row" class="hidden" style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                <button class="btn btn-secondary btn-sm btn-speak-rate" data-rate="1" type="button">⭐ พอใช้</button>
+                <button class="btn btn-amber btn-sm btn-speak-rate" data-rate="2" type="button">⭐⭐ ดีมาก</button>
+                <button class="btn btn-green btn-sm btn-speak-rate" data-rate="3" type="button">⭐⭐⭐ ชัดเป๊ะ!</button>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-secondary btn-sm btn-back-step1" type="button">← กลับไป 1. Pop-It</button>
+              <button class="btn btn-purple" id="btn-mic-speak" type="button">🎙️ เริ่มซ้อมพูด 3 จังหวะ</button>
+              <button class="btn btn-green" id="btn-parent-confirm" type="button">🌟 คุณพ่อคุณแม่ยืนยัน: ออกเสียงชัดเป๊ะ!</button>
+            </div>
+          </div>
+
+          <!-- Step 4: Picture & Meaning Match -->
+          <div id="step-4-box" class="hidden">
+            <p style="font-weight:700;margin:0;">คำว่า <span id="match-word-prompt" style="color:var(--brand);font-size:1.25rem;">sink</span> ตรงกับภาพไหนเอ่ย?</p>
+            <div class="choice-grid" id="choice-grid"></div>
+            <div style="margin-top:14px;">
+              <button class="btn btn-secondary btn-sm btn-back-step1" type="button">← กลับไป 1. Pop-It</button>
+            </div>
+            <div id="match-feedback" class="feedback-banner"></div>
+          </div>
+        </div>
+
+        <!-- Session Complete Card -->
+        <div class="card hidden" id="session-complete-card" style="text-align:center;padding:32px 20px;">
+          <div style="font-size:4rem;">🎉</div>
+          <h2 style="margin:8px 0;">ยอดเยี่ยมมาก! จบภารกิจรอบนี้แล้ว</h2>
+          <p class="text-muted" id="session-summary-text">เก็บดาวเพิ่มได้ +5 ดาว</p>
+          <div class="table-wrap mt-4 mb-4">
+            <table>
+              <thead>
+                <tr>
+                  <th>คำศัพท์</th>
+                  <th>IPA</th>
+                  <th>แยกเสียง (44-Phoneme)</th>
+                  <th>อ่านว่า</th>
+                  <th>ความหมาย</th>
+                </tr>
+              </thead>
+              <tbody id="session-summary-tbody"></tbody>
+            </table>
+          </div>
+          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btn-finish-to-map" type="button">🗺️ กลับหน้าแผนที่</button>
+            <button class="btn btn-amber" id="btn-play-another-5" type="button">🌙 เล่นอีก 5 คำ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: DICTIONARY (198 WORDS) -->
+    <section id="view-dict" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0;">📚 คลังคำศัพท์ EP 1 ทั้งหมด (<span id="dict-total-count">198</span> คำ)</h2>
+            <p class="text-muted" style="margin:2px 0 0;font-size:0.88rem;">ผู้ปกครองสามารถติ๊ก "จำได้แล้ว" เพื่อข้ามคำที่น้องแม่นแล้ว หรือกด "ฝึกคำนี้" ได้ทันที</p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" id="dict-search" class="input" placeholder="🔍 ค้นหาคำศัพท์, ความหมาย, หรือเสียง (เช่น ชึ)..." style="flex:1;min-width:220px;">
+          <select id="dict-unit-filter" class="select">
+            <option value="all">ทุก Unit (0–9)</option>
+          </select>
+          <select id="dict-status-filter" class="select">
+            <option value="all">ทุกสถานะ</option>
+            <option value="new">New (ยังไม่เรียน)</option>
+            <option value="learning">Learning (กำลังฝึก)</option>
+            <option value="review">Needs Review ⚡</option>
+            <option value="mastered">Mastered ⭐</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>คำศัพท์</th>
+                <th>Unit</th>
+                <th>IPA &amp; แยกเสียงไทย</th>
+                <th>อ่านว่า / ความหมาย</th>
+                <th>สถานะ</th>
+                <th>จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="dict-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: PARENT REPORT & 44 PHONEMES -->
+    <section id="view-parent" class="hidden">
+      <div class="grid-2 mb-4">
+        <div class="card">
+          <h3 style="margin-top:0;">📊 สรุปความคืบหน้าราย Unit</h3>
+          <div id="parent-unit-bars"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">⚡ เสียงและคำที่ต้องทบทวน</h3>
+          <div id="parent-weak-box"></div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;">
+          <h4 style="margin:0 0 8px;">🧳 Phonics Passport Code (ย้ายเครื่อง/สำรองข้อมูล)</h4>
+          <p class="text-muted" style="font-size:0.84rem;margin:0 0 10px;">คัดลอกรหัสนี้ส่งเข้า LINE หรือ Notes เพื่อนำไปวางใน iPad/มือถือเครื่องอื่นได้ทันที</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <button class="btn btn-primary btn-sm" id="btn-export-passport" data-i18n="btn_export_pass" type="button">📋 สร้าง &amp; คัดลอก Passport Code</button>
+            <button class="btn btn-secondary btn-sm" id="btn-import-passport" data-i18n="btn_import_pass" type="button">📥 นำเข้าจาก Passport Code</button>
+            <button class="btn btn-secondary btn-sm" id="btn-download-json" data-i18n="btn_dl_json" type="button">💾 ดาวน์โหลดไฟล์ .json</button>
+            <button class="btn btn-secondary btn-sm" id="btn-upload-json" data-i18n="btn_ul_json" type="button">📂 อัปโหลดไฟล์ .json</button>
+            <input type="file" id="json-file-input" accept=".json,application/json" class="hidden">
+          </div>
+          <textarea id="passport-textarea" class="input" rows="3" style="width:100%;font-size:0.8rem;" placeholder="วาง Phonics Passport Code ที่นี่เพื่อกู้คืนความคืบหน้า..."></textarea>
+          <div id="passport-msg" style="font-size:0.82rem;font-weight:700;margin-top:6px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">📖 ตารางเทียบเสียง 44 Phonemes (คู่มือคุณพ่อคุณแม่)</h3>
+        <p class="text-muted" style="font-size:0.88rem;margin-top:0;">กฎสำคัญ: พยัญชนะต้น (Onset) ออกเสียงปล่อยปาก เช่น <strong>เมอะ / เลอะ</strong> ส่วนตัวสะกดท้ายคำ (Coda) ต้องเก็บเสียงเป็น <strong>อึม / อึล / อึน / อึง</strong></p>
+        <div class="grid-2">
+          <div>
+            <h4>สระ 20 เสียง (20 Vowels)</h4>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>รูปสระ</th><th>IPA</th><th>เสียงไทย</th></tr></thead>
+                <tbody id="ref-vowels-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h4>พยัญชนะ 24 เสียง (Onset vs Coda)</h4>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>อักษร</th><th>IPA</th><th>ต้นคำ (Onset)</th><th>ท้ายคำ (Coda)</th></tr></thead>
+                <tbody id="ref-cons-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: STICKERS -->
+    <section id="view-stickers" class="hidden">
+      <div class="card">
+        <h2 style="margin-top:0;">🏆 สมุดสะสมสติกเกอร์ 10 ดินแดน (Power Up Level 1)</h2>
+        <p class="text-muted">ฝึกคำศัพท์ในแต่ละ Unit ให้ครบอย่างน้อย 5 คำ เพื่อปลดล็อกสติกเกอร์ประจำด่าน!</p>
+        <div class="sticker-grid" id="sticker-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Profile Modal -->
+  <div class="modal-backdrop" id="profile-modal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;">👤 เลือกหรือสร้างโปรไฟล์ผู้เล่น</h3>
+        <button class="btn btn-secondary btn-sm" id="btn-close-profile" type="button">✕</button>
+      </div>
+      <div id="profile-list" class="mt-4"></div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;">
+      <h4 style="margin:0 0 8px;">➕ เพิ่มโปรไฟล์ใหม่ (เริ่ม 0%)</h4>
+      <input type="text" id="new-profile-name" class="input" placeholder="ชื่อเล่นน้อง (เช่น น้องปันปัน)" style="width:100%;">
+      <div class="avatar-picker" id="avatar-picker"></div>
+      <button class="btn btn-primary" id="btn-create-profile" type="button" style="width:100%;">สร้างโปรไฟล์และเริ่มเล่น</button>
+    </div>
+  </div>
+
+<script>
+(function() {
+  'use strict';
+
+  // =========================================================================
+  // 1. CURRICULUM METADATA (Units 0-9) & 44-PHONEME REFERENCE
+  // =========================================================================
+  const UNITS = [
+    { id: 0, code: 'Starter', title: 'Unit 0: Hello!', theme: 'ตัวละคร, สี, ตัวเลข 1–10', icon: '👋', sticker: '🌟', stickerName: 'Power Up Star' },
+    { id: 1, code: 'Unit 1', title: 'Unit 1: Our New School', theme: 'อุปกรณ์การเรียน & ห้องเรียน', icon: '🎒', sticker: '🏫', stickerName: 'School Hero' },
+    { id: 2, code: 'Unit 2', title: 'Unit 2: All About Us', theme: 'ครอบครัว & ร่างกาย', icon: '👨‍👩‍👧', sticker: '💛', stickerName: 'Family Heart' },
+    { id: 3, code: 'Unit 3', title: 'Unit 3: Fun on the Farm', theme: 'สัตว์ฟาร์ม & คำคุณศัพท์', icon: '🐮', sticker: '🚜', stickerName: 'Farm Explorer' },
+    { id: 4, code: 'Unit 4', title: 'Unit 4: Food with Friends', theme: 'อาหาร, เครื่องดื่ม & ผลไม้', icon: '🍕', sticker: '🧁', stickerName: 'Master Chef' },
+    { id: 5, code: 'Unit 5', title: 'Unit 5: Happy Birthday!', theme: 'ของเล่น & ยานพาหนะ', icon: '🎁', sticker: '🎂', stickerName: 'Birthday Champ' },
+    { id: 6, code: 'Unit 6', title: 'Unit 6: A Day Out', theme: 'สวนสัตว์ & ธรรมชาติ', icon: '🦁', sticker: '🦒', stickerName: 'Zoo Ranger' },
+    { id: 7, code: 'Unit 7', title: "Unit 7: Let's Play!", theme: 'กีฬา, สนามเด็กเล่น & กิจกรรม', icon: '⚽', sticker: '🏆', stickerName: 'Sports Star' },
+    { id: 8, code: 'Unit 8', title: 'Unit 8: At Home', theme: 'ห้องและของใช้ในบ้าน', icon: '🏠', sticker: '🛋️', stickerName: 'Home Designer' },
+    { id: 9, code: 'Unit 9', title: 'Unit 9: Happy Holidays', theme: 'เสื้อผ้า & ชายหาด', icon: '🏖️', sticker: '🐚', stickerName: 'Beach Adventurer' }
+  ];
+
+  const VOWELS_20 = [
+    ['a','/æ/','แอะ'],['e','/e/','เอะ'],['i','/ɪ/','อิ'],['o','/ɒ/','เอาะ'],['u','/ʌ/','อะ'],
+    ['oo','/ʊ/','อุ'],['(schwa)','/ə/','เออะ'],['ar','/ɑː/','อาร์'],['ee','/iː/','อี'],['oo','/uː/','อู'],
+    ['er','/ɜː/','เออร์'],['or','/ɔː/','ออ'],['ie','/aɪ/','ไอ'],['ai','/eɪ/','เอ'],['air','/eə/','แอร์'],
+    ['oa','/əʊ/','โอ'],['ear','/ɪə/','เอีย'],['ou','/aʊ/','เอา'],['oi','/ɔɪ/','ออย'],['our','/ʊə/','อัว']
+  ];
+
+  const CONS_24 = [
+    ['b','/b/','เบอะ','เบอะ'],['c, k','/k/','เคอะ','เคอะ'],['d','/d/','ดึ','ดึ'],['f, ph','/f/','ฟึ','ฟึ'],
+    ['g','/ɡ/','เกอะ','เกอะ'],['h','/h/','เฮอะ','-'],['j','/dʒ/','จึ','จึ'],['l, le','/l/','เลอะ','อึล'],
+    ['m','/m/','เมอะ','อึม'],['n, kn','/n/','เนอะ','อึน'],['p','/p/','เพอะ','เพอะ'],['r, wr','/r/','เหรอะ','-'],
+    ['s','/s/','สึ','สึ'],['t','/t/','ถึ','ถึ'],['v','/v/','เฝอะ','เฝอะ'],['w, wh','/w/','เวอะ','-'],
+    ['y','/j/','เหยอะ','-'],['z, s','/z/','ซึ','ซึ'],['ch, tch','/tʃ/','ฉึ','ฉึ'],['sh','/ʃ/','ชึ','ชึ'],
+    ['th (v)','/ð/','ธึ','ธึ'],['th (uv)','/θ/','ธือ','ธือ'],['ng, nk','/ŋ/','-','อึง'],['s','/ʒ/','เฉอะ','เฉอะ']
+  ];
+
+  const MOUTH_TIPS = {
+    'ธือ': '👅 แลบลิ้นแตะฟันบนเบาๆ แล้วพ่นลม "ธือออ~"',
+    'ธึ': '👅 แลบลิ้นแตะฟันบนเบาๆ แล้วสั่นเสียงในลำคอ "ธึ~"',
+    'ชึ': '🤫 ทำปากจู๋ยื่นไปข้างหน้าเหมือนบอกให้เงียบ "ชึ~"',
+    'ฉึ': '🚂 ทำปากจู๋แล้วพ่นลมแรงๆ เหมือนเสียงรถไฟ "ฉึ!"',
+    'เฝอะ': '🦷 เอาฟันบนแตะริมฝีปากล่างเบาๆ แล้วสั่นเสียง "เฝอะ"',
+    'ฟึ': '🦷 เอาฟันบนแตะริมฝีปากล่างเบาๆ แล้วพ่นลม "ฟึ"',
+    'เหรอะ': '👅 ม้วนปลายลิ้นขึ้นด้านหลัง ไม่แตะเพดานปาก "เหรอะ"',
+    'อึล': '👅 อยู่ท้ายคำ! กระดกปลายลิ้นแตะปุ่มเหงือกค้างไว้ "อึล" (ไม่ออก เลอะ)',
+    'อึม': '👄 อยู่ท้ายคำ! เม้มปากเข้าหากันให้สนิท "อึม" (ไม่ออก เมอะ)',
+    'อึน': '👅 อยู่ท้ายคำ! แตะปลายลิ้นหลังฟันบนแล้วฮัมเสียงขึ้นจมูก "อึน"',
+    'อึง': '👃 ยกโคนลิ้นขึ้นข้างหลังแล้วฮัมเสียงขึ้นจมูก "อึง"'
+  };
+
+  // =========================================================================
+  // 2. COMPLETE 198-WORD VOCABULARY BANK (Cambridge Power Up Level 1)
+  // Format: [word, unit, ipa, phonemes[[g,thai,role],...], readingThai, meaningThai, emoji, chunks(opt)]
+  // =========================================================================
+  const RAW_WORDS = [
+    // Unit 0: Starter (29 words)
+    ['Jim',0,'/dʒɪm/',[['J','จึ','o'],['i','อิ','v'],['m','อึม','c']],'จิม','เด็กชาย (จิม)','👦'],
+    ['Jenny',0,'/ˈdʒen.i/',[['J','จึ','o'],['e','เอะ','v'],['nn','อึน','c'],['y','อี','v']],'เจนนี','เด็กหญิง (เจนนี่)','👧',['Jen','ny']],
+    ['Henrietta',0,'/ˌhen.riˈet.ə/',[['H','เฮอะ','o'],['e','เอะ','v'],['n','อึน','c'],['r','เหรอะ','o'],['i','อิ','v'],['e','เอะ','v'],['tt','ถึ','w'],['a','เออะ','v']],'เฮนริเอ็ตตา','แม่ไก่ (เฮนริเอ็ตต้า)','🐔',['Hen','ri','et','ta']],
+    ['Rocky',0,'/ˈrɒk.i/',[['R','เหรอะ','o'],['o','เอาะ','v'],['ck','เคอะ','c'],['y','อี','v']],'ร็อคคี','ลูกไก่ (ร็อคกี้)','🐥',['Rock','y']],
+    ['Cameron',0,'/ˈkæm.rən/',[['C','เคอะ','o'],['a','แอะ','v'],['m','อึม','c'],['r','เหรอะ','o'],['o','เออะ','v'],['n','อึน','c']],'แคมรอน','แมว (แคเมอรอน)','🐱',['Cam','ron']],
+    ['Harry',0,'/ˈhær.i/',[['H','เฮอะ','o'],['a','แอะ','v'],['rr','เหรอะ','o'],['y','อี','v']],'แฮร์รี','ม้า (แฮร์รี่)','🐴',['Har','ry']],
+    ['Gracie',0,'/ˈɡreɪ.si/',[['G','เกอะ','o'],['r','เหรอะ','o'],['a','เอ','v'],['c','สึ','o'],['ie','อี','v']],'เกรซี','แพะ (เกรซี่)','🐐',['Gra','cie']],
+    ['Shelly',0,'/ˈʃel.i/',[['Sh','ชึ','o'],['e','เอะ','v'],['ll','อึล','c'],['y','อี','v']],'เชลลี','แกะ (เชลลี่)','🐑',['Shel','ly']],
+    ['one',0,'/wʌn/',[['o','เวอะ','o'],['o','อะ','v'],['ne','อึน','c']],'วัน','หนึ่ง (1)','1️⃣'],
+    ['two',0,'/tuː/',[['t','ถึ','o'],['wo','อู','v']],'ทู','สอง (2)','2️⃣'],
+    ['three',0,'/θriː/',[['th','ธือ','o'],['r','เหรอะ','o'],['ee','อี','v']],'ธรี','สาม (3)','3️⃣'],
+    ['four',0,'/fɔː/',[['f','ฟึ','o'],['our','ออ','v']],'ฟอร์','สี่ (4)','4️⃣'],
+    ['five',0,'/faɪv/',[['f','ฟึ','o'],['i_e','ไอ','v'],['v','เฝอะ','c']],'ไฟฟ์','ห้า (5)','5️⃣'],
+    ['six',0,'/sɪks/',[['s','สึ','o'],['i','อิ','v'],['x (k)','เคอะ','c'],['x (s)','สึ','w']],'ซิคส์','หก (6)','6️⃣'],
+    ['seven',0,'/ˈsev.ən/',[['s','สึ','o'],['e','เอะ','v'],['v','เฝอะ','o'],['e','เออะ','v'],['n','อึน','c']],'เซเวิน','เจ็ด (7)','7️⃣',['sev','en']],
+    ['eight',0,'/eɪt/',[['eigh','เอ','v'],['t','ถึ','w']],'เอท','แปด (8)','8️⃣'],
+    ['nine',0,'/naɪn/',[['n','เนอะ','o'],['i_e','ไอ','v'],['n','อึน','c']],'ไนน์','เก้า (9)','9️⃣'],
+    ['ten',0,'/ten/',[['t','ถึ','o'],['e','เอะ','v'],['n','อึน','c']],'เท็น','สิบ (10)','🔟'],
+    ['red',0,'/red/',[['r','เหรอะ','o'],['e','เอะ','v'],['d','ดึ','c']],'เร็ด','สีแดง','🔴'],
+    ['blue',0,'/bluː/',[['b','เบอะ','o'],['l','เลอะ','o'],['ue','อู','v']],'บลู','สีน้ำเงิน','🔵'],
+    ['green',0,'/ɡriːn/',[['g','เกอะ','o'],['r','เหรอะ','o'],['ee','อี','v'],['n','อึน','c']],'กรีน','สีเขียว','🟢'],
+    ['yellow',0,'/ˈjel.əʊ/',[['y','เหยอะ','o'],['e','เอะ','v'],['ll','อึล','c'],['ow','โอ','v']],'เยลโล','สีเหลือง','🟡',['yel','low']],
+    ['orange',0,'/ˈɒr.ɪndʒ/',[['o','เอาะ','v'],['r','เหรอะ','o'],['a','อิ','v'],['n','อึน','c'],['ge','จึ','c']],'ออเรินจ์','สีส้ม / ส้ม','🟠',['or','ange']],
+    ['pink',0,'/pɪŋk/',[['p','เพอะ','o'],['i','อิ','v'],['n','อึง','c'],['k','เคอะ','w']],'พิงค์','สีชมพู','🩷'],
+    ['purple',0,'/ˈpɜː.pəl/',[['p','เพอะ','o'],['ur','เออร์','v'],['p','เพอะ','o'],['le','อึล','c']],'เพอร์เพิล','สีม่วง','🟣',['pur','ple']],
+    ['brown',0,'/braʊn/',[['b','เบอะ','o'],['r','เหรอะ','o'],['ow','เอา','v'],['n','อึน','c']],'บราวน์','สีน้ำตาล','🟤'],
+    ['black',0,'/blæk/',[['b','เบอะ','o'],['l','เลอะ','o'],['a','แอะ','v'],['ck','เคอะ','w']],'แบล็ค','สีดำ','⚫'],
+    ['white',0,'/waɪt/',[['wh','เวอะ','o'],['i_e','ไอ','v'],['t','ถึ','w']],'ไวท์','สีขาว','⚪'],
+    ['grey',0,'/ɡreɪ/',[['g','เกอะ','o'],['r','เหรอะ','o'],['ey','เอ','v']],'เกรย์','สีเทา','🩶'],
+
+    // Unit 1: Our New School (20 words)
+    ['bag',1,'/bæɡ/',[['b','เบอะ','o'],['a','แอะ','v'],['g','เกอะ','c']],'แบ็ก','กระเป๋า','🎒'],
+    ['book',1,'/bʊk/',[['b','เบอะ','o'],['oo','อุ','v'],['k','เคอะ','w']],'บุ๊ค','หนังสือ','📖'],
+    ['chair',1,'/tʃeə/',[['ch','ฉึ','o'],['air','แอร์','v']],'แชร์','เก้าอี้','🪑'],
+    ['classroom',1,'/ˈklɑːs.ruːm/',[['c','เคอะ','o'],['l','เลอะ','o'],['a','อาร์','v'],['ss','สึ','w'],['r','เหรอะ','o'],['oo','อู','v'],['m','อึม','c']],'คลาสรูม','ห้องเรียน','🏫',['class','room']],
+    ['crayon',1,'/ˈkreɪ.ɒn/',[['c','เคอะ','o'],['r','เหรอะ','o'],['ay','เอ','v'],['o','เอาะ','v'],['n','อึน','c']],'เครยอน','สีเทียน','🖍️',['cray','on']],
+    ['desk',1,'/desk/',[['d','ดึ','o'],['e','เอะ','v'],['s','สึ','w'],['k','เคอะ','w']],'เดสค์','โต๊ะเขียนหนังสือ','🪑'],
+    ['pen',1,'/pen/',[['p','เพอะ','o'],['e','เอะ','v'],['n','อึน','c']],'เพ็น','ปากกา','🖊️'],
+    ['pencil',1,'/ˈpen.səl/',[['p','เพอะ','o'],['e','เอะ','v'],['n','อึน','c'],['c','สึ','o'],['il','อึล','c']],'เพนซิล','ดินสอ','✏️',['pen','cil']],
+    ['pencil case',1,'/ˈpen.səl keɪs/',[['p','เพอะ','o'],['e','เอะ','v'],['n','อึน','c'],['c','สึ','o'],['il','อึล','c'],['c','เคอะ','o'],['a_e','เอ','v'],['se','สึ','w']],'เพนซิล เคส','กล่องดินสอ','✏️',['pen','cil','case']],
+    ['rubber',1,'/ˈrʌb.ər/',[['r','เหรอะ','o'],['u','อะ','v'],['bb','เบอะ','o'],['er','เออะ','v']],'รับเบอร์','ยางลบ','🧽',['rub','ber']],
+    ['teacher',1,'/ˈtiː.tʃər/',[['t','ถึ','o'],['ea','อี','v'],['ch','ฉึ','o'],['er','เออะ','v']],'ทีชเชอร์','คุณครู','👩‍🏫',['tea','cher']],
+    ['board',1,'/bɔːd/',[['b','เบอะ','o'],['oar','ออ','v'],['d','ดึ','c']],'บอร์ด','กระดาน','📋'],
+    ['bookcase',1,'/ˈbʊk.keɪs/',[['b','เบอะ','o'],['oo','อุ','v'],['k','เคอะ','w'],['c','เคอะ','o'],['a_e','เอ','v'],['se','สึ','w']],'บุ๊คเคส','ตู้หนังสือ','📚',['book','case']],
+    ['cupboard',1,'/ˈkʌb.əd/',[['c','เคอะ','o'],['u','อะ','v'],['pb','เบอะ','o'],['oar','เออะ','v'],['d','ดึ','c']],'คับเบิร์ด','ตู้เก็บของ','🗄️',['cup','board']],
+    ['door',1,'/dɔː/',[['d','ดึ','o'],['oor','ออ','v']],'ดอร์','ประตู','🚪'],
+    ['paper',1,'/ˈpeɪ.pər/',[['p','เพอะ','o'],['a','เอ','v'],['p','เพอะ','o'],['er','เออะ','v']],'เพเพอร์','กระดาษ','📄',['pa','per']],
+    ['playground',1,'/ˈpleɪ.ɡraʊnd/',[['p','เพอะ','o'],['l','เลอะ','o'],['ay','เอ','v'],['g','เกอะ','o'],['r','เหรอะ','o'],['ou','เอา','v'],['n','อึน','c'],['d','ดึ','c']],'เพลย์กราวด์','สนามเด็กเล่น','🛝',['play','ground']],
+    ['ruler',1,'/ˈruː.lər/',[['r','เหรอะ','o'],['u','อู','v'],['l','เลอะ','o'],['er','เออะ','v']],'รูเลอร์','ไม้บรรทัด','📏',['ru','ler']],
+    ['wall',1,'/wɔːl/',[['w','เวอะ','o'],['a','ออ','v'],['ll','อึล','c']],'วอล','ผนัง / กำแพง','🧱'],
+    ['window',1,'/ˈwɪn.dəʊ/',[['w','เวอะ','o'],['i','อิ','v'],['n','อึน','c'],['d','ดึ','o'],['ow','โอ','v']],'วินโด','หน้าต่าง','🪟',['win','dow']],
+
+    // Unit 2: All About Us (25 words)
+    ['brother',2,'/ˈbrʌð.ər/',[['b','เบอะ','o'],['r','เหรอะ','o'],['o','อะ','v'],['th','ธึ','o'],['er','เออะ','v']],'บราเธอร์','พี่ชาย / น้องชาย','👦',['bro','ther']],
+    ['dad',2,'/dæd/',[['d','ดึ','o'],['a','แอะ','v'],['d','ดึ','c']],'แดด','คุณพ่อ','👨'],
+    ['family',2,'/ˈfæm.əl.i/',[['f','ฟึ','o'],['a','แอะ','v'],['m','อึม','c'],['i','เออะ','v'],['l','เลอะ','o'],['y','อี','v']],'แฟมิลี','ครอบครัว','👨‍👩‍👧‍👦',['fam','i','ly']],
+    ['father',2,'/ˈfɑː.ðər/',[['f','ฟึ','o'],['a','อาร์','v'],['th','ธึ','o'],['er','เออะ','v']],'ฟาเธอร์','คุณพ่อ','👨',['fa','ther']],
+    ['grandfather',2,'/ˈɡrænd.fɑː.ðər/',[['g','เกอะ','o'],['r','เหรอะ','o'],['a','แอะ','v'],['n','อึน','c'],['d','ดึ','c'],['f','ฟึ','o'],['a','อาร์','v'],['th','ธึ','o'],['er','เออะ','v']],'แกรนด์ฟาเธอร์','คุณปู่ / คุณตา','👴',['grand','fa','ther']],
+    ['grandpa',2,'/ˈɡræn.pɑː/',[['g','เกอะ','o'],['r','เหรอะ','o'],['a','แอะ','v'],['n','อึน','c'],['d','ดึ','c'],['p','เพอะ','o'],['a','อาร์','v']],'แกรนด์พา','คุณปู่ / คุณตา','👴',['grand','pa']],
+    ['grandmother',2,'/ˈɡræn.mʌð.ər/',[['g','เกอะ','o'],['r','เหรอะ','o'],['a','แอะ','v'],['n','อึน','c'],['d','ดึ','c'],['m','เมอะ','o'],['o','อะ','v'],['th','ธึ','o'],['er','เออะ','v']],'แกรนด์มาเธอร์','คุณย่า / คุณยาย','👵',['grand','moth','er']],
+    ['grandma',2,'/ˈɡræn.mɑː/',[['g','เกอะ','o'],['r','เหรอะ','o'],['a','แอะ','v'],['n','อึน','c'],['d','ดึ','c'],['m','เมอะ','o'],['a','อาร์','v']],'แกรนด์มา','คุณย่า / คุณยาย','👵',['grand','ma']],
+    ['mother',2,'/ˈmʌð.ər/',[['m','เมอะ','o'],['o','อะ','v'],['th','ธึ','o'],['er','เออะ','v']],'มาเธอร์','คุณแม่','👩',['moth','er']],
+    ['mum',2,'/mʌm/',[['m','เมอะ','o'],['u','อะ','v'],['m','อึม','c']],'มัม','คุณแม่','👩'],
+    ['sister',2,'/ˈsɪs.tər/',[['s','สึ','o'],['i','อิ','v'],['s','สึ','w'],['t','ถึ','o'],['er','เออะ','v']],'ซิสเทอร์','พี่สาว / น้องสาว','👧',['sis','ter']],
+    ['arm',2,'/ɑːm/',[['ar','อาร์','v'],['m','อึม','c']],'อาร์ม','แขน','💪'],
+    ['body',2,'/ˈbɒd.i/',[['b','เบอะ','o'],['o','เอาะ','v'],['d','ดึ','o'],['y','อี','v']],'บอดี','ร่างกาย','🧍',['bod','y']],
+    ['ear',2,'/ɪə/',[['ear','เอีย','v']],'เอียร์','หู','👂'],
+    ['eye',2,'/aɪ/',[['eye','ไอ','v']],'อาย','ตา','👁️'],
+    ['face',2,'/feɪs/',[['f','ฟึ','o'],['a_e','เอ','v'],['ce','สึ','w']],'เฟซ','ใบหน้า','😊'],
+    ['foot',2,'/fʊt/',[['f','ฟึ','o'],['oo','อุ','v'],['t','ถึ','w']],'ฟุต','เท้า (1 ข้าง)','🦶'],
+    ['feet',2,'/fiːt/',[['f','ฟึ','o'],['ee','อี','v'],['t','ถึ','w']],'ฟีท','เท้า (2 ข้าง)','🦶'],
+    ['hair',2,'/heə/',[['h','เฮอะ','o'],['air','แอร์','v']],'แฮร์','ผม','💇'],
+    ['hand',2,'/hænd/',[['h','เฮอะ','o'],['a','แอะ','v'],['n','อึน','c'],['d','ดึ','c']],'แฮนด์','มือ','✋'],
+    ['head',2,'/hed/',[['h','เฮอะ','o'],['ea','เอะ','v'],['d','ดึ','c']],'เฮ็ด','ศีรษะ','🗣️'],
+    ['leg',2,'/leɡ/',[['l','เลอะ','o'],['e','เอะ','v'],['g','เกอะ','c']],'เล็ก','ขา','🦵'],
+    ['mouth',2,'/maʊθ/',[['m','เมอะ','o'],['ou','เอา','v'],['th','ธือ','w']],'เมาธ์','ปาก','👄'],
+    ['nose',2,'/nəʊz/',[['n','เนอะ','o'],['o_e','โอ','v'],['se','ซึ','c']],'โนส','จมูก','👃'],
+    ['tail',2,'/teɪl/',[['t','ถึ','o'],['ai','เอ','v'],['l','อึล','c']],'เทล','หาง','🐒'],
+
+    // Unit 3: Fun on the Farm (24 words)
+    ['cat',3,'/kæt/',[['c','เคอะ','o'],['a','แอะ','v'],['t','ถึ','w']],'แคท','แมว','🐱'],
+    ['chicken',3,'/ˈtʃɪk.ɪn/',[['ch','ฉึ','o'],['i','อิ','v'],['ck','เคอะ','c'],['e','อิ','v'],['n','อึน','c']],'ชิคเคิน','ไก่','🐔',['chick','en']],
+    ['cow',3,'/kaʊ/',[['c','เคอะ','o'],['ow','เอา','v']],'คาว','วัว','🐮'],
+    ['dog',3,'/dɒɡ/',[['d','ดึ','o'],['o','เอาะ','v'],['g','เกอะ','c']],'ด็อก','สุนัข','🐶'],
+    ['donkey',3,'/ˈdɒŋ.ki/',[['d','ดึ','o'],['o','เอาะ','v'],['n','อึง','c'],['k','เคอะ','o'],['ey','อี','v']],'ดองคี','ลา','🫏',['don','key']],
+    ['duck',3,'/dʌk/',[['d','ดึ','o'],['u','อะ','v'],['ck','เคอะ','w']],'ดัค','เป็ด','🦆'],
+    ['goat',3,'/ɡəʊt/',[['g','เกอะ','o'],['oa','โอ','v'],['t','ถึ','w']],'โกท','แพะ','🐐'],
+    ['horse',3,'/hɔːs/',[['h','เฮอะ','o'],['or','ออ','v'],['se','สึ','w']],'ฮอร์ส','ม้า','🐴'],
+    ['sheep',3,'/ʃiːp/',[['sh','ชึ','o'],['ee','อี','v'],['p','เพอะ','w']],'ชีพ','แกะ','🐑'],
+    ['spider',3,'/ˈspaɪ.dər/',[['s','สึ','o'],['p','เพอะ','o'],['i','ไอ','v'],['d','ดึ','o'],['er','เออะ','v']],'สไปเดอร์','แมงมุม','🕷️',['spi','der']],
+    ['angry',3,'/ˈæŋ.ɡri/',[['a','แอะ','v'],['n','อึง','c'],['g','เกอะ','o'],['r','เหรอะ','o'],['y','อี','v']],'แองกรี','โกรธ','😠',['an','gry']],
+    ['beautiful',3,'/ˈbjuː.tɪ.fəl/',[['b','เบอะ','o'],['u','เหยอะ','o'],['eau','อู','v'],['t','ถึ','o'],['i','อิ','v'],['f','ฟึ','o'],['ul','อึล','c']],'บิวทิฟุล','สวยงาม','✨',['beau','ti','ful']],
+    ['funny',3,'/ˈfʌn.i/',[['f','ฟึ','o'],['u','อะ','v'],['nn','อึน','c'],['y','อี','v']],'ฟันนี','ตลก','🤣',['fun','ny']],
+    ['happy',3,'/ˈhæp.i/',[['h','เฮอะ','o'],['a','แอะ','v'],['pp','เพอะ','o'],['y','อี','v']],'แฮพพี','มีความสุข','😄',['hap','py']],
+    ['sad',3,'/sæd/',[['s','สึ','o'],['a','แอะ','v'],['d','ดึ','c']],'แซด','เศร้า','😢'],
+    ['ugly',3,'/ˈʌɡ.li/',[['u','อะ','v'],['g','เกอะ','c'],['l','เลอะ','o'],['y','อี','v']],'อักลี','น่าเกลียด','👹',['ug','ly']],
+    ['big',3,'/bɪɡ/',[['b','เบอะ','o'],['i','อิ','v'],['g','เกอะ','c']],'บิก','ใหญ่','🐘'],
+    ['small',3,'/smɔːl/',[['s','สึ','o'],['m','เมอะ','o'],['a','ออ','v'],['ll','อึล','c']],'สมอล','เล็ก','🐜'],
+    ['long',3,'/lɒŋ/',[['l','เลอะ','o'],['o','เอาะ','v'],['ng','อึง','c']],'ลอง','ยาว','🐍'],
+    ['short',3,'/ʃɔːt/',[['sh','ชึ','o'],['or','ออ','v'],['t','ถึ','w']],'ชอร์ท','สั้น / เตี้ย','📏'],
+    ['nice',3,'/naɪs/',[['n','เนอะ','o'],['i_e','ไอ','v'],['ce','สึ','w']],'ไนซ์','ดี / น่ารัก','😊'],
+    ['old',3,'/əʊld/',[['o','โอ','v'],['l','อึล','c'],['d','ดึ','c']],'โอลด์','แก่ / เก่า','👴'],
+    ['young',3,'/jʌŋ/',[['y','เหยอะ','o'],['ou','อะ','v'],['ng','อึง','c']],'ยัง','อายุน้อย','👶'],
+    ['new',3,'/njuː/',[['n','เนอะ','o'],['ew','อู','v']],'นิว','ใหม่','🆕'],
+
+    // Unit 4: Food with Friends (20 words)
+    ['banana',4,'/bəˈnɑː.nə/',[['b','เบอะ','o'],['a','เออะ','v'],['n','เนอะ','o'],['a','อาร์','v'],['n','เนอะ','o'],['a','เออะ','v']],'บะนานะ','กล้วย','🍌',['ba','na','na']],
+    ['bread',4,'/bred/',[['b','เบอะ','o'],['r','เหรอะ','o'],['ea','เอะ','v'],['d','ดึ','c']],'เบรด','ขนมปัง','🍞'],
+    ['burger',4,'/ˈbɜː.ɡər/',[['b','เบอะ','o'],['ur','เออร์','v'],['g','เกอะ','o'],['er','เออะ','v']],'เบอร์เกอร์','เบอร์เกอร์','🍔',['bur','ger']],
+    ['cake',4,'/keɪk/',[['c','เคอะ','o'],['a_e','เอ','v'],['k','เคอะ','w']],'เค้ก','เค้ก','🍰'],
+    ['chocolate',4,'/ˈtʃɒk.lət/',[['ch','ฉึ','o'],['o','เอาะ','v'],['c','เคอะ','c'],['l','เลอะ','o'],['a','เออะ','v'],['te','ถึ','w']],'ช็อคเลิท','ช็อกโกแลต','🍫',['choc','late']],
+    ['ice cream',4,'/ˌaɪs ˈkriːm/',[['i_e','ไอ','v'],['ce','สึ','w'],['c','เคอะ','o'],['r','เหรอะ','o'],['ea','อี','v'],['m','อึม','c']],'ไอซ์ ครีม','ไอศกรีม','🍦',['ice','cream']],
+    ['lemonade',4,'/ˌlem.əˈneɪd/',[['l','เลอะ','o'],['e','เอะ','v'],['m','อึม','c'],['o','เออะ','v'],['n','เนอะ','o'],['a_e','เอ','v'],['d','ดึ','c']],'เลเมอเนด','น้ำมะนาว','🍋',['lem','on','ade']],
+    ['mango',4,'/ˈmæŋ.ɡəʊ/',[['m','เมอะ','o'],['a','แอะ','v'],['n','อึง','c'],['g','เกอะ','o'],['o','โอ','v']],'แมงโก','มะม่วง','🥭',['man','go']],
+    ['salad',4,'/ˈsæl.əd/',[['s','สึ','o'],['a','แอะ','v'],['l','เลอะ','o'],['a','เออะ','v'],['d','ดึ','c']],'แซลัด','สลัด','🥗',['sal','ad']],
+    ['water',4,'/ˈwɔː.tər/',[['w','เวอะ','o'],['a','ออ','v'],['t','ถึ','o'],['er','เออะ','v']],'วอเทอร์','น้ำ','💧',['wa','ter']],
+    ['apple',4,'/ˈæp.əl/',[['a','แอะ','v'],['pp','เพอะ','o'],['le','อึล','c']],'แอพเพิล','แอปเปิล','🍎',['ap','ple']],
+    ['beans',4,'/biːnz/',[['b','เบอะ','o'],['ea','อี','v'],['n','อึน','c'],['s','ซึ','c']],'บีนส์','ถั่ว','🫘'],
+    ['fruit',4,'/fruːt/',[['f','ฟึ','o'],['r','เหรอะ','o'],['ui','อู','v'],['t','ถึ','w']],'ฟรูท','ผลไม้','🍓'],
+    ['grapes',4,'/ɡreɪps/',[['g','เกอะ','o'],['r','เหรอะ','o'],['a_e','เอ','v'],['p','เพอะ','w'],['s','สึ','w']],'เกรพส์','องุ่น','🍇'],
+    ['juice',4,'/dʒuːs/',[['j','จึ','o'],['ui','อู','v'],['ce','สึ','w']],'จูซ','น้ำผลไม้','🧃'],
+    ['meat',4,'/miːt/',[['m','เมอะ','o'],['ea','อี','v'],['t','ถึ','w']],'มีท','เนื้อสัตว์','🥩'],
+    ['meatballs',4,'/ˈmiːt.bɔːlz/',[['m','เมอะ','o'],['ea','อี','v'],['t','ถึ','w'],['b','เบอะ','o'],['a','ออ','v'],['ll','อึล','c'],['s','ซึ','c']],'มีทบอลส์','ลูกชิ้นเนื้อ','🧆',['meat','balls']],
+    ['sausage',4,'/ˈsɒs.ɪdʒ/',[['s','สึ','o'],['au','เอาะ','v'],['s','สึ','o'],['a','อิ','v'],['ge','จึ','c']],'ซอเซิจ','ไส้กรอก','🌭',['sau','sage']],
+    ['egg',4,'/eɡ/',[['e','เอะ','v'],['gg','เกอะ','c']],'เอก','ไข่','🥚'],
+    ['milk',4,'/mɪlk/',[['m','เมอะ','o'],['i','อิ','v'],['l','อึล','c'],['k','เคอะ','w']],'มิลค์','นม','🥛'],
+
+    // Unit 5: Happy Birthday! (19 words)
+    ['ball',5,'/bɔːl/',[['b','เบอะ','o'],['a','ออ','v'],['ll','อึล','c']],'บอล','ลูกบอล','⚽'],
+    ['bike',5,'/baɪk/',[['b','เบอะ','o'],['i_e','ไอ','v'],['k','เคอะ','w']],'ไบค','จักรยาน','🚲'],
+    ['car',5,'/kɑː/',[['c','เคอะ','o'],['ar','อาร์','v']],'คาร์','รถยนต์','🚗'],
+    ['doll',5,'/dɒl/',[['d','ดึ','o'],['o','เอาะ','v'],['ll','อึล','c']],'ดอล','ตุ๊กตา','🪆'],
+    ['house',5,'/haʊs/',[['h','เฮอะ','o'],['ou','เอา','v'],['se','สึ','w']],'เฮ้าส์','บ้าน','🏠'],
+    ['kite',5,'/kaɪt/',[['k','เคอะ','o'],['i_e','ไอ','v'],['t','ถึ','w']],'ไคท์','ว่าว','🪁'],
+    ['plane',5,'/pleɪn/',[['p','เพอะ','o'],['l','เลอะ','o'],['a_e','เอ','v'],['n','อึน','c']],'เพลน','เครื่องบิน','✈️'],
+    ['robot',5,'/ˈrəʊ.bɒt/',[['r','เหรอะ','o'],['o','โอ','v'],['b','เบอะ','o'],['o','เอาะ','v'],['t','ถึ','w']],'โรบ็อท','หุ่นยนต์','🤖',['ro','bot']],
+    ['train',5,'/treɪn/',[['t','ถึ','o'],['r','เหรอะ','o'],['ai','เอ','v'],['n','อึน','c']],'เทรน','รถไฟ','🚂'],
+    ['balloon',5,'/bəˈluːn/',[['b','เบอะ','o'],['a','เออะ','v'],['ll','เลอะ','o'],['oo','อู','v'],['n','อึน','c']],'บะลูน','ลูกโป่ง','🎈',['bal','loon']],
+    ['board game',5,'/ˈbɔːd ɡeɪm/',[['b','เบอะ','o'],['oar','ออ','v'],['d','ดึ','c'],['g','เกอะ','o'],['a_e','เอ','v'],['m','อึม','c']],'บอร์ด เกม','เกมกระดาน','🎲',['board','game']],
+    ['box',5,'/bɒks/',[['b','เบอะ','o'],['o','เอาะ','v'],['x (k)','เคอะ','c'],['x (s)','สึ','w']],'บ็อกซ์','กล่อง','📦'],
+    ['computer',5,'/kəmˈpjuː.tər/',[['c','เคอะ','o'],['o','เออะ','v'],['m','อึม','c'],['p','เพอะ','o'],['u','อู','v'],['t','ถึ','o'],['er','เออะ','v']],'คอมพิวเทอร์','คอมพิวเตอร์','💻',['com','pu','ter']],
+    ['helicopter',5,'/ˈhel.ɪ.kɒp.tər/',[['h','เฮอะ','o'],['e','เอะ','v'],['l','เลอะ','o'],['i','อิ','v'],['c','เคอะ','o'],['o','เอาะ','v'],['p','เพอะ','w'],['t','ถึ','o'],['er','เออะ','v']],'เฮลิคอพเทอร์','เฮลิคอปเตอร์','🚁',['hel','i','cop','ter']],
+    ['keyboard',5,'/ˈkiː.bɔːd/',[['k','เคอะ','o'],['ey','อี','v'],['b','เบอะ','o'],['oar','ออ','v'],['d','ดึ','c']],'คีย์บอร์ด','แป้นพิมพ์','⌨️',['key','board']],
+    ['mouse',5,'/maʊs/',[['m','เมอะ','o'],['ou','เอา','v'],['se','สึ','w']],'เมาส์','เมาส์ / หนู','🖱️'],
+    ['radio',5,'/ˈreɪ.di.əʊ/',[['r','เหรอะ','o'],['a','เอ','v'],['d','ดึ','o'],['i','อิ','v'],['o','โอ','v']],'เรดิโอ','วิทยุ','📻',['ra','di','o']],
+    ['ship',5,'/ʃɪp/',[['sh','ชึ','o'],['i','อิ','v'],['p','เพอะ','w']],'ชิพ','เรือใหญ่','🚢'],
+    ['teddy',5,'/ˈted.i/',[['t','ถึ','o'],['e','เอะ','v'],['dd','ดึ','o'],['y','อี','v']],'เทดดี','ตุ๊กตาหมี','🧸',['ted','dy']],
+
+    // Unit 6: A Day Out (20 words)
+    ['bus',6,'/bʌs/',[['b','เบอะ','o'],['u','อะ','v'],['s','สึ','w']],'บัส','รถบัส','🚌'],
+    ['bus stop',6,'/ˈbʌs stɒp/',[['b','เบอะ','o'],['u','อะ','v'],['s','สึ','w'],['s','สึ','o'],['t','ถึ','o'],['o','เอาะ','v'],['p','เพอะ','w']],'บัส สต็อพ','ป้ายรถเมล์','🚏',['bus','stop']],
+    ['flower',6,'/ˈflaʊ.ər/',[['f','ฟึ','o'],['l','เลอะ','o'],['ow','เอา','v'],['er','เออะ','v']],'ฟลาวเออร์','ดอกไม้','🌸',['flow','er']],
+    ['garden',6,'/ˈɡɑː.dən/',[['g','เกอะ','o'],['ar','อาร์','v'],['d','ดึ','o'],['e','เออะ','v'],['n','อึน','c']],'การ์เดน','สวน','🏡',['gar','den']],
+    ['lorry',6,'/ˈlɒr.i/',[['l','เลอะ','o'],['o','เอาะ','v'],['rr','เหรอะ','o'],['y','อี','v']],'ลอรี','รถบรรทุก','🚚',['lor','ry']],
+    ['truck',6,'/trʌk/',[['t','ถึ','o'],['r','เหรอะ','o'],['u','อะ','v'],['ck','เคอะ','w']],'ทรัค','รถบรรทุก','🚛'],
+    ['motorbike',6,'/ˈməʊ.tə.baɪk/',[['m','เมอะ','o'],['o','โอ','v'],['t','ถึ','o'],['or','เออะ','v'],['b','เบอะ','o'],['i_e','ไอ','v'],['k','เคอะ','w']],'มอเทอร์ไบค','มอเตอร์ไซค์','🏍️',['mo','tor','bike']],
+    ['park',6,'/pɑːk/',[['p','เพอะ','o'],['ar','อาร์','v'],['k','เคอะ','w']],'พาร์ค','สวนสาธารณะ','🏞️'],
+    ['shop',6,'/ʃɒp/',[['sh','ชึ','o'],['o','เอาะ','v'],['p','เพอะ','w']],'ช็อพ','ร้านค้า','🏪'],
+    ['tree',6,'/triː/',[['t','ถึ','o'],['r','เหรอะ','o'],['ee','อี','v']],'ทรี','ต้นไม้','🌳'],
+    ['zoo',6,'/zuː/',[['z','ซึ','o'],['oo','อู','v']],'ซู','สวนสัตว์','🦒'],
+    ['bear',6,'/beə/',[['b','เบอะ','o'],['ear','แอร์','v']],'แบร์','หมี','🐻'],
+    ['elephant',6,'/ˈel.ɪ.fənt/',[['e','เอะ','v'],['l','เลอะ','o'],['e','อิ','v'],['ph','ฟึ','o'],['a','เออะ','v'],['n','อึน','c'],['t','ถึ','w']],'เอลิเฟินท์','ช้าง','🐘',['el','e','phant']],
+    ['hippo',6,'/ˈhɪp.əʊ/',[['h','เฮอะ','o'],['i','อิ','v'],['pp','เพอะ','o'],['o','โอ','v']],'ฮิพโพ','ฮิปโป','🦛',['hip','po']],
+    ['lizard',6,'/ˈlɪz.əd/',[['l','เลอะ','o'],['i','อิ','v'],['z','ซึ','o'],['ar','เออะ','v'],['d','ดึ','c']],'ลิซาร์ด','กิ้งก่า','🦎',['liz','ard']],
+    ['monkey',6,'/ˈmʌŋ.ki/',[['m','เมอะ','o'],['o','อะ','v'],['n','อึง','c'],['k','เคอะ','o'],['ey','อี','v']],'มังคี','ลิง','🐒',['mon','key']],
+    ['polar bear',6,'/ˈpəʊ.lə beə/',[['p','เพอะ','o'],['o','โอ','v'],['l','เลอะ','o'],['ar','เออะ','v'],['b','เบอะ','o'],['ear','แอร์','v']],'โพเลอร์ แบร์','หมีขั้วโลก','🐻‍❄️',['po','lar','bear']],
+    ['snake',6,'/sneɪk/',[['s','สึ','o'],['n','เนอะ','o'],['a_e','เอ','v'],['k','เคอะ','w']],'สเนค','งู','🐍'],
+    ['tiger',6,'/ˈtaɪ.ɡər/',[['t','ถึ','o'],['i','ไอ','v'],['g','เกอะ','o'],['er','เออะ','v']],'ไทเกอร์','เสือ','🐯',['ti','ger']],
+    ['zebra',6,'/ˈzeb.rə/',[['z','ซึ','o'],['e','เอะ','v'],['b','เบอะ','o'],['r','เหรอะ','o'],['a','เออะ','v']],'เซบระ','ม้าลาย','🦓',['ze','bra']],
+
+    // Unit 7: Let's Play! (39 unique words including word-list.md)
+    ['skip',7,'/skɪp/',[['s','สึ','o'],['k','เคอะ','o'],['i','อิ','v'],['p','เพอะ','w']],'สคิพ','กระโดดข้าม','🤸'],
+    ['catch',7,'/kætʃ/',[['c','เคอะ','o'],['a','แอะ','v'],['tch','ฉึ','w']],'แคทช์','รับ','🤲'],
+    ['hit',7,'/hɪt/',[['h','เฮอะ','o'],['i','อิ','v'],['t','ถึ','w']],'ฮิท','ตี','🏏'],
+    ['bat',7,'/bæt/',[['b','เบอะ','o'],['a','แอะ','v'],['t','ถึ','w']],'แบท','ไม้ตีบอล','🏏'],
+    ['spin',7,'/spɪn/',[['s','สึ','o'],['p','เพอะ','o'],['i','อิ','v'],['n','อึน','c']],'สพิน','หมุนตัว / ปั่น','🌀'],
+    ['clap',7,'/klæp/',[['c','เคอะ','o'],['l','เลอะ','o'],['a','แอะ','v'],['p','เพอะ','w']],'แคลพ','ตบมือ','👏'],
+    ['roll',7,'/rəʊl/',[['r','เหรอะ','o'],['o','โอ','v'],['ll','อึล','c']],'โรล','กลิ้ง','🎳'],
+    ['bend',7,'/bend/',[['b','เบอะ','o'],['e','เอะ','v'],['n','อึน','c'],['d','ดึ','c']],'เบนด์','ก้มตัว / งอตัว','🧘'],
+    ['stretch',7,'/stretʃ/',[['s','สึ','o'],['t','ถึ','o'],['r','เหรอะ','o'],['e','เอะ','v'],['tch','ฉึ','w']],'สเตรทช์','ยืดตัว','🙆'],
+    ['net',7,'/net/',[['n','เนอะ','o'],['e','เอะ','v'],['t','ถึ','w']],'เน็ท','ตาข่าย','🥅'],
+    ['goal',7,'/ɡəʊl/',[['g','เกอะ','o'],['oa','โอ','v'],['l','อึล','c']],'โกล','ประตูฟุตบอล','🥅'],
+    ['slide',7,'/slaɪd/',[['s','สึ','o'],['l','เลอะ','o'],['i_e','ไอ','v'],['d','ดึ','c']],'สไลด์','กระดานลื่น','🛝'],
+    ['game',7,'/ɡeɪm/',[['g','เกอะ','o'],['a_e','เอ','v'],['m','อึม','c']],'เกม','เกม / การละเล่น','🎮'],
+    ['team',7,'/tiːm/',[['t','ถึ','o'],['ea','อี','v'],['m','อึม','c']],'ทีม','ทีม / กลุ่ม','🤝'],
+    ['win',7,'/wɪn/',[['w','เวอะ','o'],['i','อิ','v'],['n','อึน','c']],'วิน','ชนะ','🏆'],
+    ['lost',7,'/lɒst/',[['l','เลอะ','o'],['o','เอาะ','v'],['s','สึ','w'],['t','ถึ','w']],'ลอสท์','แพ้ / หลงทาง','😢'],
+    ['sand',7,'/sænd/',[['s','สึ','o'],['a','แอะ','v'],['n','อึน','c'],['d','ดึ','c']],'แซนด์','ทราย','🏖️'],
+    ['swim',7,'/swɪm/',[['s','สึ','o'],['w','เวอะ','o'],['i','อิ','v'],['m','อึม','c']],'สวิม','ว่ายน้ำ','🏊'],
+    ['jump',7,'/dʒʌmp/',[['j','จึ','o'],['u','อะ','v'],['m','อึม','c'],['p','เพอะ','w']],'จัมพ์','กระโดด','🦘'],
+    ['tent',7,'/tent/',[['t','ถึ','o'],['e','เอะ','v'],['n','อึน','c'],['t','ถึ','w']],'เทนท์','เต็นท์','⛺'],
+    ['pool',7,'/puːl/',[['p','เพอะ','o'],['oo','อู','v'],['l','อึล','c']],'พูล','สระน้ำ','🏊'],
+    ['pond',7,'/pɒnd/',[['p','เพอะ','o'],['o','เอาะ','v'],['n','อึน','c'],['d','ดึ','c']],'พอนด์','บ่อน้ำ','🦆'],
+    ['badminton',7,'/ˈbæd.mɪn.tən/',[['b','เบอะ','o'],['a','แอะ','v'],['d','ดึ','c'],['m','เมอะ','o'],['i','อิ','v'],['n','อึน','c'],['t','ถึ','o'],['o','เออะ','v'],['n','อึน','c']],'แบดมินเทิน','แบดมินตัน','🏸',['bad','min','ton']],
+    ['baseball',7,'/ˈbeɪs.bɔːl/',[['b','เบอะ','o'],['a_e','เอ','v'],['s','สึ','w'],['b','เบอะ','o'],['a','ออ','v'],['ll','อึล','c']],'เบสบอล','เบสบอล','⚾',['base','ball']],
+    ['basketball',7,'/ˈbɑːs.kɪt.bɔːl/',[['b','เบอะ','o'],['a','อาร์','v'],['s','สึ','w'],['k','เคอะ','o'],['i','อิ','v'],['t','ถึ','w'],['b','เบอะ','o'],['a','ออ','v'],['ll','อึล','c']],'บาสเก็ทบอล','บาสเกตบอล','🏀',['bas','ket','ball']],
+    ['football',7,'/ˈfʊt.bɔːl/',[['f','ฟึ','o'],['oo','อุ','v'],['t','ถึ','w'],['b','เบอะ','o'],['a','ออ','v'],['ll','อึล','c']],'ฟุตบอล','ฟุตบอล','⚽',['foot','ball']],
+    ['guitar',7,'/ɡɪˈtɑː/',[['g','เกอะ','o'],['ui','อิ','v'],['t','ถึ','o'],['ar','อาร์','v']],'กิทาร์','กีตาร์','🎸',['gui','tar']],
+    ['hockey',7,'/ˈhɒk.i/',[['h','เฮอะ','o'],['o','เอาะ','v'],['ck','เคอะ','c'],['ey','อี','v']],'ฮ็อคคี','ฮอกกี้','🏒',['hock','ey']],
+    ['music',7,'/ˈmjuː.zɪk/',[['m','เมอะ','o'],['u','อู','v'],['z','ซึ','o'],['i','อิ','v'],['c','เคอะ','w']],'มิวสิค','ดนตรี','🎵',['mu','sic']],
+    ['piano',7,'/piˈæn.əʊ/',[['p','เพอะ','o'],['i','อิ','v'],['a','แอะ','v'],['n','เนอะ','o'],['o','โอ','v']],'พิแอนโน','เปียโน','🎹',['pi','an','o']],
+    ['running',7,'/ˈrʌn.ɪŋ/',[['r','เหรอะ','o'],['u','อะ','v'],['nn','อึน','c'],['i','อิ','v'],['ng','อึง','c']],'รันนิง','การวิ่ง','🏃',['run','ning']],
+    ['skateboarding',7,'/ˈskeɪt.bɔː.dɪŋ/',[['s','สึ','o'],['k','เคอะ','o'],['a_e','เอ','v'],['t','ถึ','w'],['b','เบอะ','o'],['oar','ออ','v'],['d','ดึ','o'],['i','อิ','v'],['ng','อึง','c']],'สเคทบอร์ดิง','เล่นสเก็ตบอร์ด','🛹',['skate','board','ing']],
+    ['kick',7,'/kɪk/',[['k','เคอะ','o'],['i','อิ','v'],['ck','เคอะ','w']],'คิค','เตะ','🦵'],
+    ['throw',7,'/θrəʊ/',[['th','ธือ','o'],['r','เหรอะ','o'],['ow','โอ','v']],'ธโร','ขว้าง / โยน','⚾'],
+    ['sport',7,'/spɔːt/',[['s','สึ','o'],['p','เพอะ','o'],['or','ออ','v'],['t','ถึ','w']],'สพอร์ท','กีฬา','🏅'],
+    ['tennis',7,'/ˈten.ɪs/',[['t','ถึ','o'],['e','เอะ','v'],['nn','อึน','c'],['i','อิ','v'],['s','สึ','w']],'เทนนิส','เทนนิส','🎾',['ten','nis']],
+    ['television',7,'/ˈtel.ɪ.vɪʒ.ən/',[['t','ถึ','o'],['e','เอะ','v'],['l','เลอะ','o'],['i','อิ','v'],['v','เฝอะ','o'],['i','อิ','v'],['si','เฉอะ','o'],['o','เออะ','v'],['n','อึน','c']],'เทเลวิเชิน','โทรทัศน์','📺',['tel','e','vi','sion']],
+
+    // Unit 8: At Home (31 unique words)
+    ['bed',8,'/bed/',[['b','เบอะ','o'],['e','เอะ','v'],['d','ดึ','c']],'เบด','เตียงนอน','🛏️'],
+    ['lamp',8,'/læmp/',[['l','เลอะ','o'],['a','แอะ','v'],['m','อึม','c'],['p','เพอะ','w']],'แลมพ์','โคมไฟ','💡'],
+    ['mat',8,'/mæt/',[['m','เมอะ','o'],['a','แอะ','v'],['t','ถึ','w']],'แมท','พรมเช็ดเท้า / เสื่อ','🧶'],
+    ['clock',8,'/klɒk/',[['c','เคอะ','o'],['l','เลอะ','o'],['o','เอาะ','v'],['ck','เคอะ','w']],'คล็อค','นาฬิกา','🕰️'],
+    ['sink',8,'/sɪŋk/',[['s','สึ','o'],['i','อิ','v'],['n','อึง','c'],['k','เคอะ','w']],'ซิงค์','อ่างล้างหน้า','🚰'],
+    ['bath',8,'/bɑːθ/',[['b','เบอะ','o'],['a','อาร์','v'],['th','ธือ','w']],'บาธ','อ่างอาบน้ำ','🛁'],
+    ['room',8,'/ruːm/',[['r','เหรอะ','o'],['oo','อู','v'],['m','อึม','c']],'รูม','ห้อง','🚪'],
+    ['flat',8,'/flæt/',[['f','ฟึ','o'],['l','เลอะ','o'],['a','แอะ','v'],['t','ถึ','w']],'แฟลท','ห้องชุด / แฟลต','🏢'],
+    ['table',8,'/ˈteɪ.bəl/',[['t','ถึ','o'],['a','เอ','v'],['b','เบอะ','o'],['le','อึล','c']],'เทเบิล','โต๊ะ','🪑',['ta','ble']],
+    ['sofa',8,'/ˈsəʊ.fə/',[['s','สึ','o'],['o','โอ','v'],['f','ฟึ','o'],['a','เออะ','v']],'โซฟา','โซฟา','🛋️',['so','fa']],
+    ['cup',8,'/kʌp/',[['c','เคอะ','o'],['u','อะ','v'],['p','เพอะ','w']],'คัพ','ถ้วย','☕'],
+    ['pot',8,'/pɒt/',[['p','เพอะ','o'],['o','เอาะ','v'],['t','ถึ','w']],'พอท','หม้อ','🍲'],
+    ['spoon',8,'/spuːn/',[['s','สึ','o'],['p','เพอะ','o'],['oo','อู','v'],['n','อึน','c']],'สพูน','ช้อน','🥄'],
+    ['fork',8,'/fɔːk/',[['f','ฟึ','o'],['or','ออ','v'],['k','เคอะ','w']],'ฟอร์ค','ส้อม','🍴'],
+    ['rug',8,'/rʌɡ/',[['r','เหรอะ','o'],['u','อะ','v'],['g','เกอะ','c']],'รัก','พรมผืนเล็ก','🧶'],
+    ['bin',8,'/bɪn/',[['b','เบอะ','o'],['i','อิ','v'],['n','อึน','c']],'บิน','ถังขยะ','🗑️'],
+    ['key',8,'/kiː/',[['k','เคอะ','o'],['ey','อี','v']],'คีย์','กุญแจ','🔑'],
+    ['tap',8,'/tæp/',[['t','ถึ','o'],['a','แอะ','v'],['p','เพอะ','w']],'แทพ','ก๊อกน้ำ','🚰'],
+    ['pan',8,'/pæn/',[['p','เพอะ','o'],['a','แอะ','v'],['n','อึน','c']],'แพน','กระทะ','🍳'],
+    ['armchair',8,'/ˈɑːm.tʃeə/',[['ar','อาร์','v'],['m','อึม','c'],['ch','ฉึ','o'],['air','แอร์','v']],'อาร์มแชร์','เก้าอี้นวม','🛋️',['arm','chair']],
+    ['bathroom',8,'/ˈbɑːθ.ruːm/',[['b','เบอะ','o'],['a','อาร์','v'],['th','ธือ','w'],['r','เหรอะ','o'],['oo','อู','v'],['m','อึม','c']],'บาธรูม','ห้องน้ำ','🚿',['bath','room']],
+    ['bedroom',8,'/ˈbed.ruːm/',[['b','เบอะ','o'],['e','เอะ','v'],['d','ดึ','c'],['r','เหรอะ','o'],['oo','อู','v'],['m','อึม','c']],'เบดรูม','ห้องนอน','🛏️',['bed','room']],
+    ['dining room',8,'/ˈdaɪ.nɪŋ ruːm/',[['d','ดึ','o'],['i','ไอ','v'],['n','เนอะ','o'],['i','อิ','v'],['ng','อึง','c'],['r','เหรอะ','o'],['oo','อู','v'],['m','อึม','c']],'ไดนิง รูม','ห้องทานอาหาร','🍽️',['di','ning','room']],
+    ['floor',8,'/flɔː/',[['f','ฟึ','o'],['l','เลอะ','o'],['oor','ออ','v']],'ฟลอร์','พื้นห้อง','🪵'],
+    ['hall',8,'/hɔːl/',[['h','เฮอะ','o'],['a','ออ','v'],['ll','อึล','c']],'ฮอล','โถงทางเดิน','🏛️'],
+    ['kitchen',8,'/ˈkɪtʃ.ən/',[['k','เคอะ','o'],['i','อิ','v'],['tch','ฉึ','o'],['e','เออะ','v'],['n','อึน','c']],'คิทเชิน','ห้องครัว','🍳',['kit','chen']],
+    ['living room',8,'/ˈlɪv.ɪŋ ruːm/',[['l','เลอะ','o'],['i','อิ','v'],['v','เฝอะ','o'],['i','อิ','v'],['ng','อึง','c'],['r','เหรอะ','o'],['oo','อู','v'],['m','อึม','c']],'ลิฟวิง รูม','ห้องนั่งเล่น','🛋️',['liv','ing','room']],
+    ['mirror',8,'/ˈmɪr.ər/',[['m','เมอะ','o'],['i','อิ','v'],['rr','เหรอะ','o'],['or','เออะ','v']],'มิเรอร์','กระจกเงา','🪞',['mir','ror']],
+    ['painting',8,'/ˈpeɪn.tɪŋ/',[['p','เพอะ','o'],['ai','เอ','v'],['n','อึน','c'],['t','ถึ','o'],['i','อิ','v'],['ng','อึง','c']],'เพนทิง','ภาพวาด','🖼️',['paint','ing']],
+    ['phone',8,'/fəʊn/',[['ph','ฟึ','o'],['o_e','โอ','v'],['n','อึน','c']],'โฟน','โทรศัพท์','📱'],
+
+    // Unit 9: Happy Holidays (29 words)
+    ['baseball cap',9,'/ˈbeɪs.bɔːl kæp/',[['b','เบอะ','o'],['a_e','เอ','v'],['s','สึ','w'],['b','เบอะ','o'],['a','ออ','v'],['ll','อึล','c'],['c','เคอะ','o'],['a','แอะ','v'],['p','เพอะ','w']],'เบสบอล แคพ','หมวกแก๊ป','🧢',['base','ball','cap']],
+    ['boots',9,'/buːts/',[['b','เบอะ','o'],['oo','อู','v'],['t','ถึ','w'],['s','สึ','w']],'บูทส์','รองเท้าบูท','🥾'],
+    ['cap',9,'/kæp/',[['c','เคอะ','o'],['a','แอะ','v'],['p','เพอะ','w']],'แคพ','หมวกแก๊ป','🧢'],
+    ['coat',9,'/kəʊt/',[['c','เคอะ','o'],['oa','โอ','v'],['t','ถึ','w']],'โคท','เสื้อโค้ท','🧥'],
+    ['dress',9,'/dres/',[['d','ดึ','o'],['r','เหรอะ','o'],['e','เอะ','v'],['ss','สึ','w']],'เดรส','ชุดกระโปรง','👗'],
+    ['glasses',9,'/ˈɡlɑː.sɪz/',[['g','เกอะ','o'],['l','เลอะ','o'],['a','อาร์','v'],['ss','สึ','o'],['e','อิ','v'],['s','ซึ','c']],'กลาซซิส','แว่นตา','👓',['glas','ses']],
+    ['hat',9,'/hæt/',[['h','เฮอะ','o'],['a','แอะ','v'],['t','ถึ','w']],'แฮท','หมวก','👒'],
+    ['jacket',9,'/ˈdʒæk.ɪt/',[['j','จึ','o'],['a','แอะ','v'],['ck','เคอะ','o'],['e','อิ','v'],['t','ถึ','w']],'แจ็คคิท','เสื้อแจ็คเก็ต','🧥',['jack','et']],
+    ['jeans',9,'/dʒiːnz/',[['j','จึ','o'],['ea','อี','v'],['n','อึน','c'],['s','ซึ','c']],'จีนส์','กางเกงยีนส์','👖'],
+    ['shirt',9,'/ʃɜːt/',[['sh','ชึ','o'],['ir','เออร์','v'],['t','ถึ','w']],'เชิร์ท','เสื้อเชิ้ต','👔'],
+    ['shoes',9,'/ʃuːz/',[['sh','ชึ','o'],['oe','อู','v'],['s','ซึ','c']],'ชูส์','รองเท้า','👞'],
+    ['shorts',9,'/ʃɔːts/',[['sh','ชึ','o'],['or','ออ','v'],['t','ถึ','w'],['s','สึ','w']],'ชอร์ทส์','กางเกงขาสั้น','🩳'],
+    ['skirt',9,'/skɜːt/',[['s','สึ','o'],['k','เคอะ','o'],['ir','เออร์','v'],['t','ถึ','w']],'สเคิร์ท','กระโปรง','👗'],
+    ['socks',9,'/sɒks/',[['s','สึ','o'],['o','เอาะ','v'],['ck','เคอะ','c'],['s','สึ','w']],'ซ็อคส์','ถุงเท้า','🧦'],
+    ['sunglasses',9,'/ˈsʌn.ɡlɑː.sɪz/',[['s','สึ','o'],['u','อะ','v'],['n','อึน','c'],['g','เกอะ','o'],['l','เลอะ','o'],['a','อาร์','v'],['ss','สึ','o'],['e','อิ','v'],['s','ซึ','c']],'ซันกลาซซิส','แว่นกันแดด','🕶️',['sun','glas','ses']],
+    ['trousers',9,'/ˈtraʊ.zəz/',[['t','ถึ','o'],['r','เหรอะ','o'],['ou','เอา','v'],['s','ซึ','o'],['er','เออะ','v'],['s','ซึ','c']],'เทราเซอร์ส','กางเกงขายาว','👖',['trou','sers']],
+    ['T-shirt',9,'/ˈtiː.ʃɜːt/',[['T','ถึ','o'],['T','อี','v'],['sh','ชึ','o'],['ir','เออร์','v'],['t','ถึ','w']],'ทีเชิร์ท','เสื้อยืด','👕',['T','shirt']],
+    ['beach',9,'/biːtʃ/',[['b','เบอะ','o'],['ea','อี','v'],['ch','ฉึ','w']],'บีช','ชายหาด','🏖️'],
+    ['boat',9,'/bəʊt/',[['b','เบอะ','o'],['oa','โอ','v'],['t','ถึ','w']],'โบท','เรือ','⛵'],
+    ['camera',9,'/ˈkæm.rə/',[['c','เคอะ','o'],['a','แอะ','v'],['m','อึม','c'],['r','เหรอะ','o'],['a','เออะ','v']],'แคมระ','กล้องถ่ายรูป','📷',['cam','ra']],
+    ['fish',9,'/fɪʃ/',[['f','ฟึ','o'],['i','อิ','v'],['sh','ชึ','w']],'ฟิช','ปลา','🐟'],
+    ['fishing',9,'/ˈfɪʃ.ɪŋ/',[['f','ฟึ','o'],['i','อิ','v'],['sh','ชึ','o'],['i','อิ','v'],['ng','อึง','c']],'ฟิชชิง','การตกปลา','🎣',['fish','ing']],
+    ['jellyfish',9,'/ˈdʒel.i.fɪʃ/',[['j','จึ','o'],['e','เอะ','v'],['ll','อึล','c'],['y','อี','v'],['f','ฟึ','o'],['i','อิ','v'],['sh','ชึ','w']],'เจลลีฟิช','แมงกะพรุน','🪼',['jel','ly','fish']],
+    ['sandcastle',9,'/ˈsænd.kɑː.səl/',[['s','สึ','o'],['a','แอะ','v'],['n','อึน','c'],['d','ดึ','c'],['c','เคอะ','o'],['a','อาร์','v'],['s','สึ','o'],['le','อึล','c']],'แซนด์คาสเซิล','ปราสาททราย','🏰',['sand','cas','tle']],
+    ['sea',9,'/siː/',[['s','สึ','o'],['ea','อี','v']],'ซี','ทะเล','🌊'],
+    ['shell',9,'/ʃel/',[['sh','ชึ','o'],['e','เอะ','v'],['ll','อึล','c']],'เชล','เปลือกหอย','🐚'],
+    ['sun',9,'/sʌn/',[['s','สึ','o'],['u','อะ','v'],['n','อึน','c']],'ซัน','ดวงอาทิตย์','☀️'],
+    ['wave',9,'/weɪv/',[['w','เวอะ','o'],['a_e','เอ','v'],['v','เฝอะ','c']],'เวฟ','คลื่น','🌊']
+  ];
+
+  const WORDS = RAW_WORDS.map((arr, idx) => ({
+    id: idx + 1,
+    word: arr[0],
+    unit: arr[1],
+    ipa: arr[2],
+    phonemes: arr[3].map(p => ({ g: p[0], t: p[1], r: p[2] })),
+    reading: arr[4],
+    meaning: arr[5],
+    emoji: arr[6],
+    chunks: arr[7] || null
+  }));
+
+  // Update total count badge
+  document.getElementById('dict-total-count').textContent = WORDS.length;
+  document.getElementById('nav-dict-btn').textContent = `📚 คลังคำศัพท์ (${WORDS.length} คำ)`;
+
+  // =========================================================================
+  // 2B. BILINGUAL UI (TH / EN)
+  // =========================================================================
+  const LANG_KEY = 'phonics_ep1_lang_v1';
+  let currentLang = 'th';
+  try {
+    const savedLang = localStorage.getItem(LANG_KEY);
+    if (savedLang === 'en' || savedLang === 'th') currentLang = savedLang;
+  } catch (e) {}
+
+  const I18N = {
+    th: {
+      days: 'วัน',
+      nav_map: '🗺️ แผนที่ 10 ด่าน',
+      nav_play: '🎮 ห้องฝึกสะกดคำ',
+      nav_dict: `📚 คลังคำศัพท์ (${WORDS.length} คำ)`,
+      nav_parent: '📋 สมุดพก & คู่มือ 44 เสียง',
+      nav_stickers: '🏆 สมุดสติกเกอร์',
+      hero_title: '🌙 ภารกิจรถไฟด่วน 5 คำก่อนนอน (Nightly Quest)',
+      hero_desc: 'เล่นวันละ 5 คำ ใช้เวลา 5–8 นาที! ระบบจะเลือกคำใหม่และคำที่ยังสะกดผิดบ่อยมาให้ฝึกอัตโนมัติ (ข้ามคำที่จำแม่นแล้ว)',
+      hero_btn: '🚀 เริ่มภารกิจ 5 คำคืนนี้',
+      btn_slow: '🐢 ฟังช้าๆ ชัดๆ',
+      btn_fast: '🐇 ฟังเสียงปกติ (en-GB)',
+      btn_thai_ph: '👩‍🏫 ฟังครูสอนสะกด (IPA → ไทย)',
+      btn_back: '← กลับแผนที่',
+      btn_blend: '🚂 Blend! รวมร่างเสียง',
+      btn_next_train: 'ไปต่อ: ต่อขบวนรถไฟ →',
+      btn_reset_train: '🔄 ล้างราง',
+      btn_check_train: '✅ ตรวจขบวนรถไฟ',
+      btn_mic: '🎤 กดเพื่อพูดใส่ไมค์',
+      btn_parent_ok: '🌟 คุณพ่อคุณแม่ยืนยัน: ออกเสียงชัดเป๊ะ!',
+      btn_export_pass: '📋 สร้าง & คัดลอก Passport Code',
+      btn_import_pass: '📥 นำเข้าจาก Passport Code',
+      btn_dl_json: '💾 ดาวน์โหลดไฟล์ .json',
+      btn_ul_json: '📂 อัปโหลดไฟล์ .json',
+      lang_btn: '🇹🇭 TH'
+    },
+    en: {
+      days: 'days',
+      nav_map: '🗺️ 10-Unit Map',
+      nav_play: '🎮 Spelling Arena',
+      nav_dict: `📚 Word Bank (${WORDS.length})`,
+      nav_parent: '📋 Parent Report & 44 Sounds',
+      nav_stickers: '🏆 Sticker Album',
+      hero_title: '🌙 Nightly 5-Word Bedtime Express',
+      hero_desc: '5 words a night in 5–8 minutes! Automatically picks new words and review words while skipping mastered ones.',
+      hero_btn: '🚀 Start 5-Word Quest',
+      btn_slow: '🐢 Slow & Clear',
+      btn_fast: '🐇 Normal (en-GB)',
+      btn_thai_ph: '👩‍🏫 Teacher IPA Coach',
+      btn_back: '← Back to Map',
+      btn_blend: '🚂 Blend Sounds!',
+      btn_next_train: 'Next: Build Train →',
+      btn_reset_train: '🔄 Reset Track',
+      btn_check_train: '✅ Check Train',
+      btn_mic: '🎤 Tap to Speak',
+      btn_parent_ok: '🌟 Parent Confirm: Clear Ending Sound!',
+      btn_export_pass: '📋 Copy Passport Code',
+      btn_import_pass: '📥 Import Passport Code',
+      btn_dl_json: '💾 Download .json',
+      btn_ul_json: '📂 Upload .json',
+      lang_btn: '🇬🇧 EN'
+    }
+  };
+
+  function applyLanguage() {
+    const t = I18N[currentLang];
+    document.getElementById('btn-lang-toggle').textContent = t.lang_btn;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (t[k]) el.textContent = t[k];
+    });
+    document.getElementById('nav-dict-btn').textContent = t.nav_dict;
+    const h1 = document.querySelector('.hero-quest h1');
+    const hp = document.querySelector('.hero-quest p');
+    const hb = document.getElementById('btn-start-nightly');
+    if (h1) h1.textContent = t.hero_title;
+    if (hp) hp.textContent = t.hero_desc;
+    if (hb) hb.textContent = t.hero_btn;
+    document.getElementById('btn-back-map').textContent = t.btn_back;
+    document.getElementById('btn-blend-all').textContent = t.btn_blend;
+    document.getElementById('btn-step1-next').textContent = t.btn_next_train;
+    document.getElementById('btn-reset-train').textContent = t.btn_reset_train;
+    document.getElementById('btn-check-train').textContent = t.btn_check_train;
+    document.getElementById('btn-mic-speak').textContent = t.btn_mic;
+    document.getElementById('btn-parent-confirm').textContent = t.btn_parent_ok;
+  }
+
+  document.getElementById('btn-lang-toggle').addEventListener('click', () => {
+    currentLang = currentLang === 'th' ? 'en' : 'th';
+    try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+    applyLanguage();
+    updateThaiHintBtn();
+  });
+
+  // Thai Phoneme Hint Toggle (Grapheme + /IPA/ primary, Thai hint optional)
+  const HINT_KEY = 'phonics_ep1_thai_hint_v1';
+  let showThaiHint = true;
+  try {
+    const savedHint = localStorage.getItem(HINT_KEY);
+    if (savedHint === 'false') showThaiHint = false;
+  } catch (e) {}
+
+  function updateThaiHintBtn() {
+    document.body.classList.toggle('hide-thai-hint', !showThaiHint);
+    const btn = document.getElementById('btn-thai-hint-toggle');
+    if (btn) {
+      if (currentLang === 'th') {
+        btn.textContent = showThaiHint ? '👁️ โพยไทย: เปิด' : '🙈 โพยไทย: ซ่อน';
+      } else {
+        btn.textContent = showThaiHint ? '👁️ Thai Hint: ON' : '🙈 Thai Hint: OFF';
+      }
+    }
+  }
+
+  document.getElementById('btn-thai-hint-toggle').addEventListener('click', () => {
+    showThaiHint = !showThaiHint;
+    try { localStorage.setItem(HINT_KEY, String(showThaiHint)); } catch (e) {}
+    updateThaiHintBtn();
+  });
+  updateThaiHintBtn();
+
+  // =========================================================================
+  // 3. STATE & MULTI-PROFILE PERSISTENCE (localStorage with try/catch)
+  // =========================================================================
+  const STORAGE_KEY = 'phonics_ep1_app_v1';
+  const AVATARS = ['🦁','🐰','🐼','🦊','🐸','🦄','🦖','🐥'];
+  let state = {
+    activeProfileId: null,
+    profiles: []
+  };
+
+  function createFreshProfile(name, avatar) {
+    return {
+      id: 'p_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+      name: name || 'น้องนักเรียน',
+      avatar: avatar || '🦁',
+      stars: 0,
+      streak: 0,
+      lastPlayedDate: null,
+      progress: {}, // wordId -> { status: 'new'|'learning'|'review'|'mastered', ok: 0, err: 0, lastDate: '' }
+      todayWords: [] // list of wordIds completed today
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
+          state = parsed;
+          return;
+        }
+      }
+    } catch (e) {}
+    const def = createFreshProfile('น้องนักเรียน', '🦁');
+    state = { activeProfileId: def.id, profiles: [def] };
+    saveState();
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function getActiveProfile() {
+    let p = state.profiles.find(x => x.id === state.activeProfileId);
+    if (!p) {
+      p = state.profiles[0];
+      state.activeProfileId = p.id;
+    }
+    return p;
+  }
+
+  function getWordStat(wordId) {
+    const p = getActiveProfile();
+    return p.progress[wordId] || { status: 'new', ok: 0, err: 0, lastDate: '' };
+  }
+
+  // =========================================================================
+  // 4. WEB AUDIO SFX & 100% BRITISH ENGLISH (en-GB) PHONICS AUDIO ENGINE
+  // =========================================================================
+  let audioCtx = null;
+  let cachedVoices = [];
+  let speechQueueTimer = null;
+  let speechSeqId = 0;
+
+  const THAI_TO_IPA = {
+    'เบอะ':'/b/', 'เคอะ':'/k/', 'ดึ':'/d/', 'ฟึ':'/f/', 'เกอะ':'/ɡ/', 'เฮอะ':'/h/',
+    'จึ':'/dʒ/', 'เลอะ':'/l/', 'อึล':'/l/', 'เมอะ':'/m/', 'อึม':'/m/',
+    'เนอะ':'/n/', 'อึน':'/n/', 'เพอะ':'/p/', 'เหรอะ':'/r/', 'สึ':'/s/',
+    'ถึ':'/t/', 'เฝอะ':'/v/', 'เวอะ':'/w/', 'เหยอะ':'/j/', 'ซึ':'/z/',
+    'ฉึ':'/tʃ/', 'ชึ':'/ʃ/', 'ธึ':'/ð/', 'ธือ':'/θ/', 'อึง':'/ŋ/', 'เฉอะ':'/ʒ/',
+    'แอะ':'/æ/', 'เอะ':'/e/', 'อิ':'/ɪ/', 'เอาะ':'/ɒ/', 'อะ':'/ʌ/',
+    'อุ':'/ʊ/', 'เออะ':'/ə/', 'อาร์':'/ɑː/', 'อี':'/iː/', 'อู':'/uː/',
+    'เออร์':'/ɜː/', 'ออ':'/ɔː/', 'ไอ':'/aɪ/', 'เอ':'/eɪ/', 'แอร์':'/eə/',
+    'โอ':'/əʊ/', 'เอีย':'/ɪə/', 'เอา':'/aʊ/', 'ออย':'/ɔɪ/', 'อัว':'/ʊə/'
+  };
+
+  // Hybrid Phoneme Routing: eliminates Thai เ-อะ splitting ("เอ + อะ") and -ึ compression ("กือ")
+  const PHONEME_HYBRID_TTS = {
+    // 20 Vowels
+    'แอะ': ['แอะ', 'th-TH'],
+    'เอะ': ['เอะ', 'th-TH'],
+    'อิ':  ['อิ', 'th-TH'],
+    'เอาะ': ['เอาะ', 'th-TH'],
+    'อะ':  ['อะ', 'th-TH'],
+    'อุ':  ['อุ', 'th-TH'],
+    'เออะ': ['uh', 'en-GB'],
+    'อาร์': ['ah', 'en-GB'],
+    'อี':  ['อี', 'th-TH'],
+    'อู':  ['อู', 'th-TH'],
+    'เออร์': ['เออ', 'th-TH'],
+    'ออ':  ['or', 'en-GB'],
+    'ไอ':  ['eye', 'en-GB'],
+    'เอ':  ['เอ', 'th-TH'],
+    'แอร์': ['air', 'en-GB'],
+    'โอ':  ['โอ', 'th-TH'],
+    'เอีย': ['ear', 'en-GB'],
+    'เอา': ['เอา', 'th-TH'],
+    'ออย': ['ออย', 'th-TH'],
+    'อัว': ['อัว', 'th-TH'],
+    // 24 Consonants (Onset & Coda) -> crisp en-GB phonics syllables (never -ึ -> กือ or เ-อะ split)
+    'เบอะ': ['buh', 'en-GB'],
+    'เคอะ': ['kuh', 'en-GB'],
+    'ดึ':  ['duh', 'en-GB'],
+    'ฟึ':  ['fuh', 'en-GB'],
+    'เกอะ': ['guh', 'en-GB'],
+    'เฮอะ': ['huh', 'en-GB'],
+    'จึ':  ['juh', 'en-GB'],
+    'เลอะ': ['luh', 'en-GB'],
+    'อึล': ['ull', 'en-GB'],
+    'เมอะ': ['muh', 'en-GB'],
+    'อึม': ['umm', 'en-GB'],
+    'เนอะ': ['nuh', 'en-GB'],
+    'อึน': ['unn', 'en-GB'],
+    'เพอะ': ['puh', 'en-GB'],
+    'เหรอะ': ['ruh', 'en-GB'],
+    'สึ':  ['suh', 'en-GB'],
+    'ถึ':  ['tuh', 'en-GB'],
+    'เฝอะ': ['vuh', 'en-GB'],
+    'เวอะ': ['wuh', 'en-GB'],
+    'เหยอะ': ['yuh', 'en-GB'],
+    'ซึ':  ['zuh', 'en-GB'],
+    'ฉึ':  ['chuh', 'en-GB'],
+    'ชึ':  ['shuh', 'en-GB'],
+    'ธึ':  ['the', 'en-GB'],
+    'ธือ': ['thuh', 'en-GB'],
+    'อึง': ['ung', 'en-GB'],
+    'เฉอะ': ['zhuh', 'en-GB']
+  };
+
+  function getPhonemeTTS(thaiPh, grapheme = '') {
+    const entry = PHONEME_HYBRID_TTS[thaiPh];
+    if (entry) return { text: entry[0], lang: entry[1] };
+    return { text: grapheme || thaiPh, lang: 'en-GB' };
+  }
+
+  function getPhonemeIPA(thaiPh) {
+    return THAI_TO_IPA[thaiPh] || `/${thaiPh}/`;
+  }
+
+  function refreshVoices() {
+    try {
+      if ('speechSynthesis' in window) {
+        cachedVoices = window.speechSynthesis.getVoices() || [];
+      }
+    } catch (e) {}
+  }
+  refreshVoices();
+  try {
+    if ('speechSynthesis' in window && 'onvoiceschanged' in window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+  } catch (e) {}
+
+  function setAudioStatus(msg) {
+    const el = document.getElementById('audio-status-pill');
+    if (el) el.textContent = msg || '';
+  }
+
+  function stopAllSpeech() {
+    speechSeqId++;
+    if (speechQueueTimer) {
+      clearTimeout(speechQueueTimer);
+      speechQueueTimer = null;
+    }
+    try {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    } catch (e) {}
+    document.querySelectorAll('.popit-btn.speaking').forEach(el => el.classList.remove('speaking'));
+  }
+
+  function playTone(freq, dur, type = 'sine', vol = 0.14) {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  function sfxPop() { playTone(520, 0.09, 'sine', 0.16); }
+  function sfxOk() {
+    playTone(523.25, 0.12, 'triangle', 0.16);
+    setTimeout(() => playTone(659.25, 0.12, 'triangle', 0.16), 90);
+    setTimeout(() => playTone(783.99, 0.22, 'triangle', 0.16), 180);
+  }
+  function sfxErr() {
+    playTone(240, 0.16, 'sawtooth', 0.08);
+    setTimeout(() => playTone(190, 0.22, 'sawtooth', 0.08), 120);
+  }
+
+  function pickVoice(lang) {
+    refreshVoices();
+    const target = lang.toLowerCase().replace('_', '-');
+    const prefix = target.slice(0, 2);
+    return (
+      cachedVoices.find(v => v.lang && v.lang.toLowerCase().replace('_', '-') === target) ||
+      cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix)) ||
+      null
+    );
+  }
+
+  function speakSingleUtterance(text, lang = 'en-GB', rate = 0.95, pitch = 1.0, onDone = null) {
+    try {
+      if (!('speechSynthesis' in window)) {
+        setAudioStatus(currentLang === 'th' ? '🔇 เบราว์เซอร์ไม่รองรับเสียงพูด (กด Download เพื่อเล่นในเบราว์เซอร์หลัก)' : '🔇 TTS unavailable in preview');
+        if (onDone) setTimeout(onDone, 300);
+        return;
+      }
+      const u = new SpeechSynthesisUtterance(text);
+      const v = pickVoice(lang);
+      if (v) u.voice = v;
+      u.lang = lang;
+      u.rate = rate;
+      u.pitch = pitch;
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        if (onDone) onDone();
+      };
+      u.onend = finish;
+      u.onerror = finish;
+      window.speechSynthesis.speak(u);
+      setTimeout(finish, Math.max(1300, text.length * 170));
+    } catch (e) {
+      if (onDone) onDone();
+    }
+  }
+
+  function speakWord(text, rate = 0.92) {
+    if (!text) return;
+    stopAllSpeech();
+    setAudioStatus(`🔊 ${text} (en-GB)`);
+    speechQueueTimer = setTimeout(() => {
+      speakSingleUtterance(text, 'en-GB', rate, 1.0);
+    }, 35);
+  }
+
+  function speakWordSlow(wordObj) {
+    if (!wordObj) return;
+    stopAllSpeech();
+    const mySeq = ++speechSeqId;
+    const parts = (wordObj.chunks && wordObj.chunks.length > 1)
+      ? [...wordObj.chunks, wordObj.word]
+      : [wordObj.word, wordObj.word];
+    let i = 0;
+    function nextSlow() {
+      if (mySeq !== speechSeqId || i >= parts.length) return;
+      const txt = parts[i++];
+      const isFinal = i === parts.length;
+      setAudioStatus(`🐢 Slow (${wordObj.word}): "${txt}"`);
+      speakSingleUtterance(txt, 'en-GB', isFinal ? 0.45 : 0.42, 1.0, () => {
+        if (mySeq !== speechSeqId) return;
+        speechQueueTimer = setTimeout(nextSlow, isFinal ? 0 : 240);
+      });
+    }
+    speechQueueTimer = setTimeout(nextSlow, 35);
+  }
+
+  function speakPhonemeEN(thaiPh, grapheme = '', onEnd = null) {
+    const ipa = getPhonemeIPA(thaiPh);
+    const tts = getPhonemeTTS(thaiPh, grapheme);
+    stopAllSpeech();
+    setAudioStatus(`🔊 Phoneme ${grapheme ? `[${grapheme}] ` : ''}${ipa} (${tts.lang})`);
+    speechQueueTimer = setTimeout(() => {
+      speakSingleUtterance(tts.text, tts.lang, tts.lang === 'th-TH' ? 1.02 : 0.9, 1.02, onEnd);
+    }, 35);
+  }
+
+  // Hybrid Phonics Blending (crisp single-syllable phoneme cues + en-GB full word + Thai meaning)
+  function speakPhonemeBreakdown(wordObj, highlightButtons = false) {
+    if (!wordObj) return;
+    stopAllSpeech();
+    const mySeq = ++speechSeqId;
+    const popBtns = highlightButtons ? Array.from(document.querySelectorAll('#popit-row .popit-btn')) : [];
+
+    const steps = [];
+    wordObj.phonemes.forEach((p, idx) => {
+      const ipa = getPhonemeIPA(p.t);
+      const tts = getPhonemeTTS(p.t, p.g);
+      steps.push({
+        text: tts.text,
+        lang: tts.lang,
+        rate: tts.lang === 'th-TH' ? 1.04 : 0.9,
+        pitch: 1.03,
+        pauseAfter: 100,
+        status: `🔊 (${idx + 1}/${wordObj.phonemes.length}): ${p.g || '·'} ${ipa}`,
+        btnIdx: idx
+      });
+    });
+
+    steps.push({
+      text: wordObj.word,
+      lang: 'en-GB',
+      rate: 0.88,
+      pitch: 1.0,
+      pauseAfter: 180,
+      status: `🇬🇧 Blend: "${wordObj.word}" ${wordObj.ipa}`,
+      btnIdx: -1
+    });
+
+    const cleanMeaning = wordObj.meaning.replace(/\([^)]*\)/g, '').split('/')[0].trim();
+    steps.push({
+      text: `แปลว่า ${cleanMeaning}`,
+      lang: 'th-TH',
+      rate: 1.0,
+      pitch: 1.0,
+      pauseAfter: 0,
+      status: `✨ ${wordObj.word} ${wordObj.ipa} = ${wordObj.meaning}`,
+      btnIdx: -1
+    });
+
+    let i = 0;
+    function runNext() {
+      if (mySeq !== speechSeqId) return;
+      if (i >= steps.length) {
+        popBtns.forEach(b => b.classList.remove('speaking'));
+        return;
+      }
+      const st = steps[i++];
+      setAudioStatus(st.status);
+      popBtns.forEach((b, idx) => {
+        b.classList.toggle('speaking', idx === st.btnIdx);
+        if (idx === st.btnIdx) {
+          sfxPop();
+          b.classList.add('popped');
+        }
+      });
+      speakSingleUtterance(st.text, st.lang, st.rate, st.pitch, () => {
+        if (mySeq !== speechSeqId) return;
+        speechQueueTimer = setTimeout(runNext, st.pauseAfter);
+      });
+    }
+
+    speechQueueTimer = setTimeout(runNext, 40);
+  }
+
+  // =========================================================================
+  // 5. NAVIGATION & HEADER RENDERING
+  // =========================================================================
+  function switchView(viewName) {
+    if (viewName === 'play' && session.queue.length === 0) {
+      startNightlyQuest();
+      return;
+    }
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.view === viewName);
+    });
+    ['map', 'play', 'dict', 'parent', 'stickers'].forEach(v => {
+      document.getElementById('view-' + v).classList.toggle('hidden', v !== viewName);
+    });
+    if (viewName === 'map') renderMap();
+    if (viewName === 'dict') renderDict();
+    if (viewName === 'parent') renderParentReport();
+    if (viewName === 'stickers') renderStickers();
+  }
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchView(btn.dataset.view));
+  });
+
+  function renderHeader() {
+    const p = getActiveProfile();
+    document.getElementById('stat-stars').textContent = p.stars;
+    document.getElementById('stat-streak').textContent = p.streak;
+    document.getElementById('header-avatar').textContent = p.avatar;
+    document.getElementById('header-name').textContent = p.name;
+  }
+
+  // =========================================================================
+  // 6. WORLD MAP RENDERING
+  // =========================================================================
+  function renderMap() {
+    renderHeader();
+    const grid = document.getElementById('world-grid');
+    grid.innerHTML = '';
+    UNITS.forEach(u => {
+      const unitWords = WORDS.filter(w => w.unit === u.id);
+      const mastered = unitWords.filter(w => getWordStat(w.id).status === 'mastered').length;
+      const pct = unitWords.length ? Math.round((mastered / unitWords.length) * 100) : 0;
+
+      const card = document.createElement('div');
+      card.className = 'unit-card';
+      card.innerHTML = `
+        <div>
+          <div class="unit-head">
+            <div>
+              <h3 class="unit-title">${u.title}</h3>
+              <p class="unit-sub">${u.theme}</p>
+            </div>
+            <div class="unit-icon">${u.icon}</div>
+          </div>
+          <div class="progress-track mt-4">
+            <div class="progress-fill" style="width:${pct}%"></div>
+          </div>
+          <div class="unit-meta mt-2">
+            <span>จำแม่น ${mastered} / ${unitWords.length} คำ</span>
+            <span>${pct}%</span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm" type="button">🎮 เล่นด่านนี้ (${unitWords.length} คำ)</button>
+      `;
+      card.querySelector('button').addEventListener('click', () => startUnitSession(u.id));
+      grid.appendChild(card);
+    });
+  }
+
+  // =========================================================================
+  // 7. GAMEPLAY ARENA (4-STEP MASTERY LOOP)
+  // =========================================================================
+  let session = {
+    queue: [],
+    index: 0,
+    step: 1,
+    chunkMode: false,
+    trainSlots: [],
+    trainCorrect: [],
+    trainMistakes: 0
+  };
+
+  function startNightlyQuest() {
+    // Pick up to 5 words: prioritize 'review', then 'new', then 'learning', skipping 'mastered'
+    const reviewWords = WORDS.filter(w => getWordStat(w.id).status === 'review');
+    const newWords = WORDS.filter(w => getWordStat(w.id).status === 'new');
+    const learningWords = WORDS.filter(w => getWordStat(w.id).status === 'learning');
+    let pool = [...reviewWords, ...newWords, ...learningWords];
+    if (pool.length === 0) pool = [...WORDS];
+    const picked = pool.slice(0, 5);
+    launchSession(picked);
+  }
+
+  function startUnitSession(unitId) {
+    const unitWords = WORDS.filter(w => w.unit === unitId);
+    // Put unmastered first, up to 5 words per round
+    const unmastered = unitWords.filter(w => getWordStat(w.id).status !== 'mastered');
+    const picked = (unmastered.length > 0 ? unmastered : unitWords).slice(0, 5);
+    launchSession(picked);
+  }
+
+  function startSingleWordSession(wordId) {
+    const w = WORDS.find(x => x.id === wordId);
+    if (w) launchSession([w]);
+  }
+
+  function launchSession(wordList) {
+    session.queue = wordList;
+    session.index = 0;
+    session.step = 1;
+    session.chunkMode = false;
+    document.getElementById('arena-card').classList.remove('hidden');
+    document.getElementById('session-complete-card').classList.add('hidden');
+    switchView('play');
+    loadCurrentWord();
+  }
+
+  function currentWord() {
+    return session.queue[session.index];
+  }
+
+  function loadCurrentWord() {
+    const w = currentWord();
+    session.step = 1;
+    session.trainMistakes = 0;
+    session.chunkMode = false;
+
+    document.getElementById('arena-queue-label').textContent = `คำที่ ${session.index + 1} / ${session.queue.length}`;
+    document.getElementById('game-emoji').textContent = w.emoji;
+    document.getElementById('game-word').textContent = w.word;
+    document.getElementById('game-ipa').textContent = w.ipa;
+    document.getElementById('game-reading').textContent = `อ่านว่า: ${w.reading}`;
+    document.getElementById('game-meaning').textContent = w.meaning;
+
+    const chunkBtn = document.getElementById('btn-toggle-chunk');
+    if (w.chunks && w.chunks.length > 1) {
+      chunkBtn.classList.remove('hidden');
+      chunkBtn.textContent = '🧩 โหมดแยกพยางค์ (เปิด/ปิด)';
+    } else {
+      chunkBtn.classList.add('hidden');
+    }
+
+    renderStepPills();
+    showStep(1);
+    renderPopIt();
+    speakWord(w.word, 0.92);
+  }
+
+  function renderStepPills() {
+    document.querySelectorAll('#step-pills .step-pill').forEach(p => {
+      const s = Number(p.dataset.step);
+      p.classList.remove('active', 'done');
+      if (s === session.step) p.classList.add('active');
+      else if (s < session.step) p.classList.add('done');
+    });
+  }
+
+  function showStep(stepNum) {
+    stopAllSpeech();
+    session.step = stepNum;
+    renderStepPills();
+    [1, 2, 3, 4].forEach(n => {
+      document.getElementById(`step-${n}-box`).classList.toggle('hidden', n !== stepNum);
+    });
+    if (stepNum === 1) renderPopIt();
+    if (stepNum === 2) setupTrainStep();
+    if (stepNum === 3) setupSpeakStep();
+    if (stepNum === 4) setupMatchStep();
+  }
+
+  // Allow clicking any Step Pill (1. Pop-It, 2. รถไฟเสียง, 3. พูดปล่อยพลัง, 4. จับคู่ภาพ) at any time
+  document.querySelectorAll('#step-pills .step-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      const targetStep = Number(pill.dataset.step);
+      if (targetStep >= 1 && targetStep <= 4) {
+        showStep(targetStep);
+      }
+    });
+  });
+
+  // Back to Step 1 buttons inside Steps 2, 3, 4
+  document.querySelectorAll('.btn-back-step1').forEach(btn => {
+    btn.addEventListener('click', () => showStep(1));
+  });
+
+  function buildTeacherCoachHTML(w) {
+    const roleDesc = { o: 'Onset', v: 'Vowel', c: 'Coda', w: 'Air' };
+    const parts = w.phonemes.map(p => {
+      const ipa = getPhonemeIPA(p.t);
+      return `<span class="ph-chip role-${p.r}" data-ph="${p.t}" data-g="${p.g || ''}" title="Click to hear ${ipa}">${p.g || '·'} <strong>${ipa}</strong> <span class="thai-hint" style="opacity:0.78;">(${p.t})</span> <small style="opacity:0.65;">[${roleDesc[p.r]}]</small></span>`;
+    }).join(' + ');
+    const onsets = w.phonemes.filter(p => p.r === 'o').map(p => getPhonemeIPA(p.t)).join(' ');
+    const rime = w.phonemes.filter(p => p.r !== 'o').map(p => getPhonemeIPA(p.t)).join(' + ');
+    return `
+      <div style="font-weight:800;color:var(--brand-dark);margin-bottom:4px;">👩‍🏫 Phonics IPA Coach (${w.ipa}):</div>
+      <div style="margin-bottom:4px;">1️⃣ <strong>Sound-by-Sound (คลิกฟัง en-GB):</strong> ${parts}</div>
+      <div>2️⃣ <strong>Blend:</strong> Onset <strong>[${onsets || '-'}]</strong> + Rime <strong>[${rime || '-'}]</strong> → <strong>"${w.word}"</strong> (${w.reading} = ${w.meaning})</div>
+    `;
+  }
+
+  // Step 1: Pop-It Elkonin
+  function renderPopIt() {
+    const w = currentWord();
+    if (!w) return;
+    const row = document.getElementById('popit-row');
+    row.innerHTML = '';
+
+    const roleNames = { o: 'ต้นคำ', v: 'สระ', c: 'ตัวสะกด', w: 'ลมท้าย' };
+    w.phonemes.forEach((ph) => {
+      const ipa = getPhonemeIPA(ph.t);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `popit-btn role-${ph.r}`;
+      btn.innerHTML = `
+        <span class="popit-g">${ph.g || '·'}</span>
+        <span class="popit-ipa">${ipa}</span>
+        <span class="popit-t thai-hint">(${ph.t})</span>
+        <span class="popit-tag">${roleNames[ph.r]}</span>
+      `;
+      btn.addEventListener('click', () => {
+        sfxPop();
+        btn.classList.toggle('popped');
+        speakPhonemeEN(ph.t, ph.g);
+        showMouthTip(ph.t);
+      });
+      row.appendChild(btn);
+    });
+
+    const coachBox = document.getElementById('teacher-coach-box');
+    if (coachBox) {
+      coachBox.innerHTML = buildTeacherCoachHTML(w);
+      coachBox.querySelectorAll('.ph-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          sfxPop();
+          speakPhonemeEN(chip.dataset.ph, chip.dataset.g);
+        });
+      });
+    }
+
+    // Show first available mouth tip automatically if word has tricky phoneme
+    const tricky = w.phonemes.find(ph => MOUTH_TIPS[ph.t]);
+    const tipBox = document.getElementById('mouth-tip-box');
+    if (tricky) {
+      tipBox.innerHTML = `<span>💡</span><div><strong>เทคนิคปาก &amp; ลิ้น:</strong> ${MOUTH_TIPS[tricky.t]}</div>`;
+      tipBox.classList.remove('hidden');
+    } else {
+      tipBox.classList.add('hidden');
+    }
+  }
+
+  function showMouthTip(thaiSound) {
+    const tipBox = document.getElementById('mouth-tip-box');
+    if (MOUTH_TIPS[thaiSound]) {
+      tipBox.innerHTML = `<span>💡</span><div><strong>เทคนิคเสียง [${thaiSound}]:</strong> ${MOUTH_TIPS[thaiSound]}</div>`;
+      tipBox.classList.remove('hidden');
+    }
+  }
+
+  document.getElementById('btn-reset-popit').addEventListener('click', () => {
+    sfxPop();
+    renderPopIt();
+  });
+  document.getElementById('btn-speak-slow').addEventListener('click', () => { const w = currentWord(); if (w) speakWordSlow(w); });
+  document.getElementById('btn-speak-fast').addEventListener('click', () => { const w = currentWord(); if (w) speakWord(w.word, 0.94); });
+  document.getElementById('btn-blend-all').addEventListener('click', () => {
+    const w = currentWord();
+    if (!w) return;
+    speakPhonemeBreakdown(w, true);
+  });
+  document.getElementById('btn-step1-next').addEventListener('click', () => showStep(2));
+
+  document.getElementById('btn-toggle-chunk').addEventListener('click', () => {
+    session.chunkMode = !session.chunkMode;
+    if (session.step === 2) setupTrainStep();
+  });
+
+  // Step 2: Build the Phonics Train
+  function setupTrainStep() {
+    const w = currentWord();
+    const fb = document.getElementById('train-feedback');
+    fb.className = 'feedback-banner';
+    fb.textContent = '';
+
+    // Build target sequence (either chunks if chunkMode, or full phonemes)
+    let targets = [];
+    if (session.chunkMode && w.chunks) {
+      targets = w.chunks.map(c => ({ g: c, t: 'พยางค์', r: 'v' }));
+    } else {
+      targets = w.phonemes.map(p => ({ ...p }));
+    }
+
+    session.trainCorrect = targets;
+    session.trainSlots = new Array(targets.length).fill(null);
+
+    // Create pool with distractors (Onset vs Coda swap!)
+    let pool = targets.map((item, idx) => ({ ...item, uid: 't_' + idx, used: false }));
+    const onsetCodaSwap = { 'อึล': 'เลอะ', 'เลอะ': 'อึล', 'อึม': 'เมอะ', 'เมอะ': 'อึม', 'อึน': 'เนอะ', 'เนอะ': 'อึน' };
+    const swapCandidate = targets.find(x => onsetCodaSwap[x.t]);
+    if (swapCandidate && !session.chunkMode) {
+      pool.push({
+        g: swapCandidate.g,
+        t: onsetCodaSwap[swapCandidate.t],
+        r: swapCandidate.r === 'c' ? 'o' : 'c',
+        uid: 'dist_1',
+        isDistractor: true,
+        used: false
+      });
+    }
+    // Add 1 vowel distractor for extra challenge
+    if (!session.chunkMode) {
+      const vowelOpts = [['a','แอะ'],['e','เอะ'],['i','อิ'],['o','เอาะ'],['u','อะ'],['ee','อี']];
+      const existingT = new Set(targets.map(x => x.t));
+      const vDist = vowelOpts.find(v => !existingT.has(v[1]));
+      if (vDist) {
+        pool.push({ g: vDist[0], t: vDist[1], r: 'v', uid: 'dist_v', isDistractor: true, used: false });
+      }
+    }
+    // Shuffle pool
+    pool.sort(() => Math.random() - 0.5);
+    session.trainPool = pool;
+
+    renderTrainBoard();
+  }
+
+  function renderTrainBoard() {
+    const track = document.getElementById('train-track');
+    const poolEl = document.getElementById('tile-pool');
+    track.innerHTML = '';
+    poolEl.innerHTML = '';
+
+    session.trainSlots.forEach((slotItem, idx) => {
+      const slot = document.createElement('button');
+      slot.type = 'button';
+      slot.className = 'train-slot' + (slotItem ? ` filled role-${slotItem.r}` : '');
+      if (slotItem) {
+        const ipa = session.chunkMode ? '' : getPhonemeIPA(slotItem.t);
+        slot.innerHTML = `<span style="font-size:1.15rem;">${slotItem.g || '·'}</span><span style="font-size:0.9rem;">${ipa || slotItem.t}</span><span class="thai-hint" style="font-size:0.72rem;opacity:0.8;">(${slotItem.t})</span>`;
+        slot.addEventListener('click', () => {
+          slotItem.used = false;
+          session.trainSlots[idx] = null;
+          renderTrainBoard();
+        });
+      } else {
+        slot.innerHTML = `<span style="color:#94a3b8;font-size:0.8rem;">ตู้ ${idx + 1}</span>`;
+      }
+      track.appendChild(slot);
+    });
+
+    session.trainPool.forEach(tile => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `tile-btn role-${tile.r}`;
+      btn.disabled = tile.used;
+      const ipa = session.chunkMode ? '' : getPhonemeIPA(tile.t);
+      btn.innerHTML = `<span style="font-size:1.15rem;">${tile.g || '·'}</span><span style="font-size:0.9rem;">${ipa || tile.t}</span><span class="thai-hint" style="font-size:0.72rem;opacity:0.8;">(${tile.t})</span>`;
+      btn.addEventListener('click', () => {
+        const emptyIdx = session.trainSlots.indexOf(null);
+        if (emptyIdx === -1) return;
+        sfxPop();
+        if (!session.chunkMode) speakPhonemeEN(tile.t, tile.g);
+        tile.used = true;
+        session.trainSlots[emptyIdx] = tile;
+        renderTrainBoard();
+      });
+      poolEl.appendChild(btn);
+    });
+  }
+
+  document.getElementById('btn-reset-train').addEventListener('click', () => {
+    session.trainSlots.fill(null);
+    session.trainPool.forEach(t => t.used = false);
+    document.getElementById('train-feedback').className = 'feedback-banner';
+    renderTrainBoard();
+  });
+
+  document.getElementById('btn-check-train').addEventListener('click', () => {
+    const fb = document.getElementById('train-feedback');
+    if (session.trainSlots.includes(null)) {
+      fb.className = 'feedback-banner show err';
+      fb.textContent = 'ยังวางบล็อกไม่ครบทุกตู้เลย ลองใส่ให้เต็มขบวนก่อนนะ!';
+      sfxErr();
+      return;
+    }
+
+    const ok = session.trainSlots.every((item, i) => {
+      const tgt = session.trainCorrect[i];
+      return item.g === tgt.g && item.t === tgt.t;
+    });
+
+    if (ok) {
+      sfxOk();
+      fb.className = 'feedback-banner show ok';
+      fb.textContent = 'เก่งมาก! ขบวนรถไฟเสียงถูกต้องเป๊ะ! 🚂✨';
+      speakWord(currentWord().word, 0.9);
+      setTimeout(() => showStep(3), 900);
+    } else {
+      sfxErr();
+      session.trainMistakes++;
+      const hasDistractor = session.trainSlots.some(x => x.isDistractor);
+      fb.className = 'feedback-banner show err';
+      fb.textContent = hasDistractor
+        ? 'เอ๊ะ! ระวังเสียงต้นคำ (Onset) กับตัวสะกดท้ายคำ (Coda) นะ ลองเช็กดูอีกที!'
+        : 'ลำดับยังไม่ตรงจ้า ลองกดที่บล็อกบนรางเพื่อสลับตำแหน่งนะ';
+    }
+  });
+
+  // Step 3: Speak & Charge Monster (3-Beat Listen -> Repeat -> Charge! + Optional Mic)
+  let speakTimer = null;
+  function setupSpeakStep() {
+    if (speakTimer) { clearInterval(speakTimer); speakTimer = null; }
+    const w = currentWord();
+    document.getElementById('speak-target-word').textContent = w.word;
+    document.getElementById('energy-fill').style.width = '20%';
+    document.getElementById('monster-avatar').classList.remove('happy');
+    document.getElementById('mic-status').textContent = '';
+    document.getElementById('speak-rating-row').classList.add('hidden');
+  }
+
+  function completeSpeakStep() {
+    if (speakTimer) { clearInterval(speakTimer); speakTimer = null; }
+    sfxOk();
+    document.getElementById('energy-fill').style.width = '100%';
+    document.getElementById('monster-avatar').classList.add('happy');
+    document.getElementById('mic-status').textContent = 'พลังเต็ม 100%! มอนสเตอร์ดีใจสุดๆ 🌟';
+    document.getElementById('speak-rating-row').classList.add('hidden');
+    setTimeout(() => showStep(4), 900);
+  }
+
+  document.getElementById('btn-parent-confirm').addEventListener('click', completeSpeakStep);
+
+  document.querySelectorAll('.btn-speak-rate').forEach(btn => {
+    btn.addEventListener('click', completeSpeakStep);
+  });
+
+  document.getElementById('btn-mic-speak').addEventListener('click', () => {
+    const w = currentWord();
+    if (!w) return;
+    if (speakTimer) { clearInterval(speakTimer); speakTimer = null; }
+    const statusEl = document.getElementById('mic-status');
+    const energyEl = document.getElementById('energy-fill');
+    const ratingRow = document.getElementById('speak-rating-row');
+    ratingRow.classList.add('hidden');
+
+    statusEl.textContent = `👂 1. ฟังเสียงต้นแบบ: "${w.word}"...`;
+    energyEl.style.width = '35%';
+    speakWord(w.word, 0.85);
+
+    // Optional silent SpeechRecognition if permitted by browser
+    try {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SR) {
+        const rec = new SR();
+        rec.lang = 'en-GB';
+        rec.interimResults = false;
+        rec.maxAlternatives = 3;
+        rec.onresult = (ev) => {
+          const heard = Array.from(ev.results[0]).map(r => r.transcript.toLowerCase().trim());
+          const target = w.word.toLowerCase();
+          if (heard.some(h => h.includes(target) || target.includes(h))) {
+            completeSpeakStep();
+          }
+        };
+        rec.onerror = () => {};
+        setTimeout(() => { try { rec.start(); } catch (e) {} }, 900);
+      }
+    } catch (e) {}
+
+    let beat = 3;
+    setTimeout(() => {
+      if (session.step !== 3) return;
+      statusEl.textContent = `🗣️ 2. พูดตามดังๆ เลย! (${beat}...)`;
+      energyEl.style.width = '60%';
+      sfxPop();
+      speakTimer = setInterval(() => {
+        if (session.step !== 3) { clearInterval(speakTimer); speakTimer = null; return; }
+        beat--;
+        if (beat > 0) {
+          statusEl.textContent = `🗣️ 2. พูดตามดังๆ เลย! (${beat}...)`;
+          energyEl.style.width = beat === 2 ? '75%' : '90%';
+          sfxPop();
+        } else {
+          clearInterval(speakTimer);
+          speakTimer = null;
+          statusEl.textContent = '✨ 3. เยี่ยมมาก! เลือกระดับความชัดเพื่อปล่อยพลังได้เลย:';
+          ratingRow.classList.remove('hidden');
+          sfxOk();
+        }
+      }, 900);
+    }, 950);
+  });
+
+  // Step 4: Picture & Meaning Match
+  function setupMatchStep() {
+    const w = currentWord();
+    document.getElementById('match-word-prompt').textContent = w.word;
+    const fb = document.getElementById('match-feedback');
+    fb.className = 'feedback-banner';
+
+    const others = WORDS.filter(x => x.id !== w.id).sort(() => Math.random() - 0.5).slice(0, 2);
+    const choices = [w, ...others].sort(() => Math.random() - 0.5);
+
+    const grid = document.getElementById('choice-grid');
+    grid.innerHTML = '';
+    choices.forEach(c => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'choice-card';
+      btn.innerHTML = `<span class="choice-emoji">${c.emoji}</span><span>${c.meaning}</span>`;
+      btn.addEventListener('click', () => {
+        if (c.id === w.id) {
+          sfxOk();
+          fb.className = 'feedback-banner show ok';
+          fb.textContent = `ถูกต้อง! ${w.word} = ${w.meaning} (+1 ⭐)`;
+          recordWordResult(w.id, session.trainMistakes);
+          setTimeout(advanceSession, 850);
+        } else {
+          sfxErr();
+          fb.className = 'feedback-banner show err';
+          fb.textContent = 'ยังไม่ใช่ภาพนี้น้า ลองดูใหม่อีกที!';
+        }
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function recordWordResult(wordId, mistakes) {
+    const p = getActiveProfile();
+    const today = new Date().toISOString().slice(0, 10);
+    const prev = p.progress[wordId] || { status: 'new', ok: 0, err: 0, lastDate: '' };
+
+    prev.ok += 1;
+    prev.err += mistakes;
+    prev.lastDate = today;
+
+    if (mistakes >= 2) {
+      prev.status = 'review';
+    } else if (prev.ok >= 2 && mistakes === 0) {
+      prev.status = 'mastered';
+    } else {
+      prev.status = 'learning';
+    }
+    p.progress[wordId] = prev;
+    p.stars += 1;
+
+    if (p.lastPlayedDate !== today) {
+      p.streak += 1;
+      p.lastPlayedDate = today;
+    }
+    if (!p.todayWords.includes(wordId)) {
+      p.todayWords.push(wordId);
+    }
+    saveState();
+    renderHeader();
+  }
+
+  function advanceSession() {
+    if (session.index + 1 < session.queue.length) {
+      session.index += 1;
+      loadCurrentWord();
+    } else {
+      showSessionComplete();
+    }
+  }
+
+  function showSessionComplete() {
+    document.getElementById('arena-card').classList.add('hidden');
+    const comp = document.getElementById('session-complete-card');
+    comp.classList.remove('hidden');
+    document.getElementById('session-summary-text').textContent = `เก่งมาก! ฝึกครบ ${session.queue.length} คำ รับเพิ่ม +${session.queue.length} ดาว ⭐`;
+
+    const tbody = document.getElementById('session-summary-tbody');
+    tbody.innerHTML = '';
+    session.queue.forEach(w => {
+      const tr = document.createElement('tr');
+      const phStr = w.phonemes.map(p => p.t).join(' + ');
+      tr.innerHTML = `
+        <td><strong>${w.emoji} ${w.word}</strong></td>
+        <td>${w.ipa}</td>
+        <td>${phStr}</td>
+        <td>${w.reading}</td>
+        <td>${w.meaning}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.getElementById('btn-start-nightly').addEventListener('click', startNightlyQuest);
+  document.getElementById('btn-back-map').addEventListener('click', () => switchView('map'));
+  document.getElementById('btn-finish-to-map').addEventListener('click', () => switchView('map'));
+  document.getElementById('btn-play-another-5').addEventListener('click', startNightlyQuest);
+
+  // =========================================================================
+  // 8. DICTIONARY VIEW (198 WORDS + QUICK PLACEMENT)
+  // =========================================================================
+  function initDictFilters() {
+    const unitSel = document.getElementById('dict-unit-filter');
+    UNITS.forEach(u => {
+      const opt = document.createElement('option');
+      opt.value = String(u.id);
+      opt.textContent = u.title;
+      unitSel.appendChild(opt);
+    });
+    document.getElementById('dict-search').addEventListener('input', renderDict);
+    unitSel.addEventListener('change', renderDict);
+    document.getElementById('dict-status-filter').addEventListener('change', renderDict);
+  }
+
+  function renderDict() {
+    const q = document.getElementById('dict-search').value.trim().toLowerCase();
+    const uFilter = document.getElementById('dict-unit-filter').value;
+    const sFilter = document.getElementById('dict-status-filter').value;
+
+    const filtered = WORDS.filter(w => {
+      if (uFilter !== 'all' && String(w.unit) !== uFilter) return false;
+      const st = getWordStat(w.id).status;
+      if (sFilter !== 'all' && st !== sFilter) return false;
+      if (q) {
+        const phText = w.phonemes.map(p => p.t).join(' ');
+        const hay = `${w.word} ${w.meaning} ${w.reading} ${phText}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const tbody = document.getElementById('dict-tbody');
+    tbody.innerHTML = '';
+    const statusMap = {
+      new: ['New', 'badge-new'],
+      learning: ['Learning', 'badge-learning'],
+      review: ['Needs Review ⚡', 'badge-review'],
+      mastered: ['Mastered ⭐', 'badge-mastered']
+    };
+
+    filtered.forEach(w => {
+      const st = getWordStat(w.id).status;
+      const [stLabel, stCls] = statusMap[st];
+      const phChips = w.phonemes.map(p => {
+        const ipa = getPhonemeIPA(p.t);
+        return `<span class="ph-chip role-${p.r}" data-ph="${p.t}" data-g="${p.g || ''}" title="คลิกฟังเสียง ${ipa}">${p.g || '·'} <strong>${ipa}</strong> <span class="thai-hint" style="opacity:0.75;">(${p.t})</span></span>`;
+      }).join('+');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${w.emoji} ${w.word}</strong></td>
+        <td>Unit ${w.unit}</td>
+        <td><div style="font-size:0.82rem;color:var(--muted);margin-bottom:2px;">${w.ipa}</div><div>${phChips}</div></td>
+        <td><div><strong>${w.reading}</strong></div><div style="font-size:0.85rem;color:var(--muted);">${w.meaning}</div></td>
+        <td><span class="badge ${stCls}">${stLabel}</span></td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-secondary btn-sm btn-listen" type="button" title="ฟังเสียงคำศัพท์ (en-GB)">🇬🇧</button>
+          <button class="btn btn-secondary btn-sm btn-listen-th" type="button" title="ฟังครูสอนสะกดคำ (en-GB IPA + คำแปล)">👩‍🏫</button>
+          <button class="btn btn-primary btn-sm btn-practice" type="button">ฝึก</button>
+          <button class="btn btn-secondary btn-sm btn-mark" type="button">${st === 'mastered' ? '↩️' : '✓ จำได้'}</button>
+        </td>
+      `;
+      tr.querySelectorAll('.ph-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          sfxPop();
+          speakPhonemeEN(chip.dataset.ph, chip.dataset.g);
+        });
+      });
+      tr.querySelector('.btn-listen').addEventListener('click', () => speakWord(w.word, 0.9));
+      tr.querySelector('.btn-listen-th').addEventListener('click', () => speakPhonemeBreakdown(w, false));
+      tr.querySelector('.btn-practice').addEventListener('click', () => startSingleWordSession(w.id));
+      tr.querySelector('.btn-mark').addEventListener('click', () => {
+        const p = getActiveProfile();
+        const cur = getWordStat(w.id);
+        cur.status = cur.status === 'mastered' ? 'new' : 'mastered';
+        p.progress[w.id] = cur;
+        saveState();
+        renderDict();
+      });
+      tbody.appendChild(tr);
+    });
+  }
+
+  // =========================================================================
+  // 9. PARENT REPORT CARD, 44-PHONEME TABLE & PASSPORT CODE
+  // =========================================================================
+  function renderParentReport() {
+    const bars = document.getElementById('parent-unit-bars');
+    bars.innerHTML = '';
+    UNITS.forEach(u => {
+      const uw = WORDS.filter(w => w.unit === u.id);
+      const m = uw.filter(w => getWordStat(w.id).status === 'mastered').length;
+      const pct = uw.length ? Math.round((m / uw.length) * 100) : 0;
+      const row = document.createElement('div');
+      row.style.marginBottom = '10px';
+      row.innerHTML = `
+        <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;margin-bottom:4px;">
+          <span>${u.icon} ${u.code}</span>
+          <span>${m}/${uw.length} (${pct}%)</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      `;
+      bars.appendChild(row);
+    });
+
+    const weakBox = document.getElementById('parent-weak-box');
+    const reviewWords = WORDS.filter(w => getWordStat(w.id).status === 'review');
+    if (reviewWords.length === 0) {
+      weakBox.innerHTML = '<p class="text-muted" style="margin:0;">ยังไม่มีคำที่สะกดผิดบ่อย เยี่ยมมาก! 🌟</p>';
+    } else {
+      weakBox.innerHTML = reviewWords.map(w =>
+        `<span class="badge badge-review" style="margin:3px;">${w.emoji} ${w.word} (${w.reading})</span>`
+      ).join('');
+    }
+  }
+
+  function initReferenceTables() {
+    const vt = document.getElementById('ref-vowels-tbody');
+    VOWELS_20.forEach(v => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td><strong>${v[0]}</strong></td><td>${v[1]}</td><td>${v[2]}</td>`;
+      vt.appendChild(tr);
+    });
+    const ct = document.getElementById('ref-cons-tbody');
+    CONS_24.forEach(c => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td><strong>${c[0]}</strong></td><td>${c[1]}</td><td>${c[2]}</td><td>${c[3]}</td>`;
+      ct.appendChild(tr);
+    });
+  }
+
+  // Passport Code Export / Import
+  document.getElementById('btn-export-passport').addEventListener('click', () => {
+    const p = getActiveProfile();
+    const json = JSON.stringify(p);
+    const b64 = btoa(unescape(encodeURIComponent(json)));
+    const ta = document.getElementById('passport-textarea');
+    ta.value = b64;
+    ta.select();
+    try {
+      navigator.clipboard.writeText(b64);
+      document.getElementById('passport-msg').textContent = '✅ คัดลอก Passport Code ลงคลิปบอร์ดแล้ว!';
+    } catch (e) {
+      document.getElementById('passport-msg').textContent = '✅ สร้างรหัสแล้ว กรุณากดคัดลอกข้อความในกล่องด้านบน';
+    }
+  });
+
+  document.getElementById('btn-import-passport').addEventListener('click', () => {
+    const code = document.getElementById('passport-textarea').value.trim();
+    const msg = document.getElementById('passport-msg');
+    if (!code) {
+      msg.textContent = '⚠️ กรุณาวาง Passport Code ก่อนนะ';
+      return;
+    }
+    try {
+      const json = decodeURIComponent(escape(atob(code)));
+      const imported = JSON.parse(json);
+      if (!imported || !imported.name || !imported.progress) throw new Error('invalid');
+      imported.id = 'p_' + Date.now();
+      state.profiles.push(imported);
+      state.activeProfileId = imported.id;
+      saveState();
+      renderHeader();
+      renderParentReport();
+      msg.textContent = `✅ นำเข้าโปรไฟล์ "${imported.name}" สำเร็จ!`;
+    } catch (e) {
+      msg.textContent = '❌ รหัส Passport Code ไม่ถูกต้อง';
+    }
+  });
+
+  // JSON Backup Download & Upload
+  document.getElementById('btn-download-json').addEventListener('click', () => {
+    const msg = document.getElementById('passport-msg');
+    try {
+      const p = getActiveProfile();
+      const blob = new Blob([JSON.stringify(p, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `phonics-ep1-${p.name || 'backup'}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      msg.textContent = '💾 ดาวน์โหลดไฟล์ .json แล้ว (หากเปิดในพรีวิว ให้กด Download ตัวแอปก่อนจึงจะเซฟไฟล์ลงเครื่องได้)';
+    } catch (e) {
+      msg.textContent = '❌ ไม่สามารถสร้างไฟล์ .json ได้';
+    }
+  });
+
+  document.getElementById('btn-upload-json').addEventListener('click', () => {
+    document.getElementById('json-file-input').click();
+  });
+
+  document.getElementById('json-file-input').addEventListener('change', (ev) => {
+    const file = ev.target.files && ev.target.files[0];
+    const msg = document.getElementById('passport-msg');
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const imported = JSON.parse(String(reader.result));
+        if (!imported || !imported.name || !imported.progress) throw new Error('invalid');
+        imported.id = 'p_' + Date.now();
+        state.profiles.push(imported);
+        state.activeProfileId = imported.id;
+        saveState();
+        renderHeader();
+        renderParentReport();
+        msg.textContent = `✅ นำเข้าไฟล์ "${imported.name}" สำเร็จ!`;
+      } catch (e) {
+        msg.textContent = '❌ ไฟล์ .json ไม่ถูกต้อง';
+      }
+    };
+    reader.readAsText(file);
+    ev.target.value = '';
+  });
+
+  // =========================================================================
+  // 10. STICKER ALBUM
+  // =========================================================================
+  function renderStickers() {
+    const grid = document.getElementById('sticker-grid');
+    grid.innerHTML = '';
+    UNITS.forEach(u => {
+      const uw = WORDS.filter(w => w.unit === u.id);
+      const learned = uw.filter(w => getWordStat(w.id).status !== 'new').length;
+      const unlocked = learned >= 5;
+      const card = document.createElement('div');
+      card.className = 'sticker-card' + (unlocked ? '' : ' locked');
+      card.innerHTML = `
+        <div class="sticker-big">${u.sticker}</div>
+        <div style="font-weight:800;">${u.stickerName}</div>
+        <div style="font-size:0.82rem;color:var(--muted);">${u.code} (${learned}/5 คำ)</div>
+        <div style="margin-top:6px;font-size:0.78rem;font-weight:700;color:${unlocked ? 'var(--green-dark)' : 'var(--muted)'};">
+          ${unlocked ? '✅ ปลดล็อกแล้ว!' : '🔒 ฝึกครบ 5 คำเพื่อปลดล็อก'}
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  // =========================================================================
+  // 11. MULTI-PROFILE MODAL
+  // =========================================================================
+  let selectedAvatar = AVATARS[0];
+  function initProfileModal() {
+    const picker = document.getElementById('avatar-picker');
+    AVATARS.forEach((av, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'avatar-opt' + (i === 0 ? ' selected' : '');
+      btn.textContent = av;
+      btn.addEventListener('click', () => {
+        selectedAvatar = av;
+        picker.querySelectorAll('.avatar-opt').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      });
+      picker.appendChild(btn);
+    });
+
+    document.getElementById('btn-open-profile').addEventListener('click', openProfileModal);
+    document.getElementById('btn-close-profile').addEventListener('click', () => {
+      document.getElementById('profile-modal').classList.remove('open');
+    });
+    document.getElementById('btn-create-profile').addEventListener('click', () => {
+      const name = document.getElementById('new-profile-name').value.trim() || 'น้องนักเรียน';
+      const np = createFreshProfile(name, selectedAvatar);
+      state.profiles.push(np);
+      state.activeProfileId = np.id;
+      saveState();
+      document.getElementById('new-profile-name').value = '';
+      document.getElementById('profile-modal').classList.remove('open');
+      renderHeader();
+      renderMap();
+    });
+  }
+
+  function openProfileModal() {
+    const list = document.getElementById('profile-list');
+    list.innerHTML = '';
+    state.profiles.forEach(p => {
+      const isAct = p.id === state.activeProfileId;
+      const item = document.createElement('div');
+      item.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;background:' + (isAct ? 'var(--brand-soft)' : 'var(--surface)');
+      item.innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:1.6rem;">${p.avatar}</span>
+          <div>
+            <div style="font-weight:800;">${p.name}</div>
+            <div style="font-size:0.8rem;color:var(--muted);">⭐ ${p.stars} ดาว • 🔥 ${p.streak} วัน</div>
+          </div>
+        </div>
+        <button class="btn ${isAct ? 'btn-primary' : 'btn-secondary'} btn-sm" type="button">${isAct ? 'กำลังเล่น' : 'เลือก'}</button>
+      `;
+      item.querySelector('button').addEventListener('click', () => {
+        state.activeProfileId = p.id;
+        saveState();
+        document.getElementById('profile-modal').classList.remove('open');
+        renderHeader();
+        renderMap();
+      });
+      list.appendChild(item);
+    });
+    document.getElementById('profile-modal').classList.add('open');
+  }
+
+  // =========================================================================
+  // BOOTSTRAP
+  // =========================================================================
+  loadState();
+  initDictFilters();
+  initReferenceTables();
+  initProfileModal();
+  applyLanguage();
+  renderMap();
+})();
+</script>
+</body>
+</html>
